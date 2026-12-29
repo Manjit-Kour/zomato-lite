@@ -1,0 +1,144 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { StarIcon } from "@/components/Stars";
+
+type ReviewFormProps = {
+  restaurantId: number;
+};
+
+export default function ReviewForm({ restaurantId }: ReviewFormProps) {
+  const router = useRouter();
+  const [rating, setRating] = useState(0);
+  const [hovered, setHovered] = useState(0);
+  const [comment, setComment] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const activeRating = hovered || rating;
+  const canSubmit = rating >= 1 && comment.trim().length > 0 && !submitting;
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!canSubmit) {
+      return;
+    }
+
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          restaurantId,
+          rating,
+          comment: comment.trim(),
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setError(
+          typeof data.error === "string"
+            ? data.error
+            : "Something went wrong. Please try again."
+        );
+        setSubmitting(false);
+        return;
+      }
+
+      router.push(`/restaurant/${restaurantId}`);
+      router.refresh();
+    } catch {
+      setError("Could not reach the server. Please try again.");
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="mt-10">
+      <div>
+        <p
+          id="rating-label"
+          className="text-sm font-medium text-ink"
+        >
+          Your rating
+        </p>
+        <div
+          role="group"
+          aria-labelledby="rating-label"
+          className="mt-3 flex items-center gap-1"
+          onMouseLeave={() => setHovered(0)}
+        >
+          {[1, 2, 3, 4, 5].map((value) => {
+            const isActive = value <= activeRating;
+            return (
+              <button
+                key={value}
+                type="button"
+                aria-label={`${value} star${value === 1 ? "" : "s"}`}
+                aria-pressed={rating === value}
+                onClick={() => {
+                  setRating(value);
+                  setError(null);
+                }}
+                onMouseEnter={() => setHovered(value)}
+                className="rounded-md p-1.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <StarIcon
+                  filled={isActive}
+                  className={`h-8 w-8 transition-colors ${
+                    isActive ? "text-accent" : "text-stone-300"
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-1.5 h-5 text-sm text-muted" aria-live="polite">
+          {rating > 0 ? `${rating} out of 5` : "Tap a star to rate"}
+        </p>
+      </div>
+
+      <div className="mt-6">
+        <label htmlFor="comment" className="text-sm font-medium text-ink">
+          Your review
+        </label>
+        <textarea
+          id="comment"
+          name="comment"
+          rows={5}
+          value={comment}
+          onChange={(event) => {
+            setComment(event.target.value);
+            setError(null);
+          }}
+          placeholder="What stood out? The food, the service, the wait..."
+          className="mt-3 w-full resize-none rounded-xl border border-line bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/15"
+        />
+      </div>
+
+      {error && (
+        <p
+          role="alert"
+          className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 text-sm leading-relaxed text-[#9A3412]"
+        >
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={!canSubmit}
+        className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        {submitting ? "Submitting..." : "Submit review"}
+      </button>
+    </form>
+  );
+}
