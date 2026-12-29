@@ -1,174 +1,125 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthNav } from "@/components/AuthNav";
 import { MenuCard } from "@/components/MenuCard";
-import { ReviewReceipt } from "@/components/ReviewReceipt";
-import { StarIcon } from "@/components/Stars";
+import { Reviews } from "@/components/Reviews";
+import { SaveButton } from "@/components/SaveButton";
 import { getCurrentUser } from "@/lib/auth";
-import { getRestaurant } from "@/lib/restaurants";
+import { getRestaurant, getPreferences } from "@/lib/restaurants";
+import { categoryKeys, categories } from "@/lib/types";
+import { readFilters, queryString, type Params } from "@/lib/discovery";
 
 export const dynamic = "force-dynamic";
 
 export default async function RestaurantPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<Params>;
 }) {
   const { id } = await params;
-
-  if (!/^\d+$/.test(id)) {
-    notFound();
-  }
-
-  const [restaurant, user] = await Promise.all([
+  if (!/^\d+$/.test(id)) notFound();
+  const [r, user, p] = await Promise.all([
     getRestaurant(Number(id)),
     getCurrentUser(),
+    searchParams,
   ]);
-
-  if (!restaurant) {
-    notFound();
-  }
-
-  const {
-    name,
-    cuisine,
-    area,
-    menu,
-    averageRating,
-    totalReviews,
-    latestReview,
-    reviews,
-  } = restaurant;
-  const reviewHref = `/review/${id}`;
-
+  if (!r) notFound();
+  const prefs = user ? await getPreferences(user.id) : null;
+  const filters = readFilters(p, !!user);
+  const back = queryString(filters);
+  const selected = [...r.menu.veg, ...r.menu.nonVeg].find(
+    (d) => d.id === Number(p.dish),
+  );
+  const href = `/restaurant/${r.id}${queryString(filters, selected?.id)}`;
+  const visitHref = `/review/${r.id}${back}`;
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[600px] flex-col px-6 pb-16 pt-10 sm:pt-16">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-        >
-          <span aria-hidden="true">&larr;</span>
-          All restaurants
-        </Link>
-        <AuthNav user={user} />
+    <main className="sheet">
+      <div className="row">
+        <a className="back" href={"/" + back}>
+          ← All restaurants
+        </a>
+        <AuthNav user={user} next={href} />
       </div>
-
-      <header className="mt-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          Restaurant {String(restaurant.id).padStart(2, "0")}
-        </p>
-        <h1 className="mt-3 font-serif text-[2.5rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.85rem]">
-          {name}
-        </h1>
-        <p className="mt-2.5 text-[15px] text-muted">
-          {cuisine}
-          <span aria-hidden="true" className="mx-2 text-line">
-            /
-          </span>
-          {area}
-        </p>
-      </header>
-
-      <MenuCard menu={menu} />
-
-      <section aria-labelledby="reviews-heading" className="mt-12">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2
-            id="reviews-heading"
-            className="font-serif text-[1.8rem] leading-none tracking-[-0.02em] text-ink"
-          >
-            Reviews
-          </h2>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {totalReviews} {totalReviews === 1 ? "visit" : "visits"}
-          </span>
+      <header className="intro">
+        <div className="row">
+          <span className="kicker">{r.cuisine}</span>
+          <SaveButton
+            key={String(user?.id)}
+            id={r.id}
+            name={r.name}
+            href={href}
+            saved={!!prefs?.saved.includes(r.id)}
+            signedIn={!!user}
+          />
         </div>
-
-        <div
-          aria-label="Rating summary"
-          className="mt-5 flex items-end justify-between gap-6 border-y border-line py-7"
-        >
-          {totalReviews > 0 && averageRating !== null ? (
-            <>
-              <div className="flex items-end gap-3">
-                <p className="font-serif text-[5rem] leading-[0.82] tracking-[-0.05em] text-ink">
-                  {averageRating}
-                </p>
-                <span className="pb-2 text-accent">
-                  <StarIcon filled className="h-6 w-6" />
+        <h1>{r.name}</h1>
+        <p className="small">
+          {[r.neighborhood, r.area].filter(Boolean).join(", ")}
+        </p>
+        {r.description && <p>{r.description}</p>}
+        <div className="row mt-4">
+          <a href="#reviews" className="review-jump">
+            {r.averageRating !== null
+              ? `★ ${r.averageRating.toFixed(1)} · ${r.totalReviews} review${r.totalReviews === 1 ? "" : "s"}`
+              : "No reviews yet"}{" "}
+            ↓
+          </a>
+          <a className="primary" href={visitHref}>
+            Write a review
+          </a>
+        </div>
+        {r.costForTwo !== null && (
+          <p className="estimate">
+            <strong>About ₹{r.costForTwo} for two</strong>
+            <span> Based on two mains at the median price.</span>
+          </p>
+        )}
+      </header>
+      <MenuCard
+        menu={r.menu}
+        filters={filters}
+        restaurantId={r.id}
+        selected={selected?.id}
+      />
+      <section id="reviews">
+        <h2>Restaurant reviews</h2>
+        <div className="rating-breakdown">
+          <div className="row">
+            <span className="overall">
+              {r.averageRating === null
+                ? "No reviews yet"
+                : `${r.averageRating.toFixed(1)} ★`}
+            </span>
+            <span>
+              {r.totalReviews} visit{r.totalReviews === 1 ? "" : "s"}
+            </span>
+          </div>
+          {categoryKeys.map((k) => {
+            const stat = r.categories[k];
+            return (
+              <div className="row small" key={k}>
+                <span>{categories[k]}</span>
+                <span>
+                  {stat.totalReviews
+                    ? `${stat.averageRating?.toFixed(1)} / 5 · ${stat.totalReviews} response${stat.totalReviews === 1 ? "" : "s"}`
+                    : "No scores yet"}
                 </span>
               </div>
-              <div className="pb-1 text-right">
-                <p className="text-sm text-muted">Average rating</p>
-                <p className="mt-1 text-sm font-medium text-ink">
-                  {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
-                </p>
-              </div>
-            </>
-          ) : (
-            <div>
-              <p className="font-serif text-[5rem] leading-[0.82] tracking-[-0.05em] text-stone-300">
-                &mdash;
-              </p>
-              <p className="mt-4 text-sm text-muted">No reviews yet</p>
-            </div>
-          )}
+            );
+          })}
         </div>
-
-        {latestReview ? (
-          <div className="mt-8 space-y-8">
-            <div>
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-                Latest review
-              </p>
-              <ReviewReceipt review={latestReview} isLatest />
-            </div>
-
-            {reviews.length > 0 && (
-              <div>
-                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  Earlier reviews
-                </p>
-                <div className="space-y-6">
-                  {reviews.map((review) => (
-                    <ReviewReceipt key={review.id} review={review} />
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="mt-8 rounded-2xl border border-dashed border-line bg-surface px-6 py-12 text-center">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              Bill no. 0000
-            </p>
-            <p className="mt-3 font-serif text-2xl tracking-[-0.01em] text-ink">
-              No reviews yet.
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              Be the first to tell people how it was.
-            </p>
-            <Link
-              href={reviewHref}
-              className="mt-7 inline-flex items-center justify-center rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Write the first review
-            </Link>
-          </div>
-        )}
+        <a className="primary w-full" href={visitHref}>
+          {r.totalReviews
+            ? "Write a restaurant review"
+            : "Write the first review"}
+        </a>
+        <Reviews
+          restaurantId={r.id}
+          total={r.totalReviews}
+          initial={r.latestReview ? [r.latestReview, ...r.reviews] : []}
+        />
       </section>
-
-      {latestReview && (
-        <div className="mt-10">
-          <Link
-            href={reviewHref}
-            className="inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Write a review
-          </Link>
-        </div>
-      )}
     </main>
   );
 }

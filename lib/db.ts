@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 
-let cachedSql: ReturnType<typeof neon> | null = null;
+let cachedSql: ReturnType<typeof neon<false, false>> | null = null;
 
 export function getSql() {
   const connectionString = process.env.DATABASE_URL;

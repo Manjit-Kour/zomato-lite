@@ -13,7 +13,25 @@
     "nonVeg": [
       "Butter chicken",
       "chicken biryani"
-    ]
+    ],
+    "neighborhood": "Ferozepur Road",
+    "description": "A North Indian kitchen in Ferozepur Road, best known for its Butter chicken and dal makhani.",
+    "signature": "Butter chicken",
+    "mains": [
+      "dal makhani",
+      "veg pulao",
+      "aloo gobi",
+      "Butter chicken",
+      "chicken biryani"
+    ],
+    "prices": {
+      "Paneer tikka": 170,
+      "dal makhani": 230,
+      "veg pulao": 250,
+      "aloo gobi": 270,
+      "Butter chicken": 330,
+      "chicken biryani": 330
+    }
   },
   {
     "id": 2,
@@ -29,7 +47,24 @@
     "nonVeg": [
       "Tandoori chicken",
       "lamb rogan josh"
-    ]
+    ],
+    "neighborhood": "Shastri Nagar",
+    "description": "Shastri Nagar's go-to spot for North Indian comfort food, with lamb rogan josh and Chana masala leading the menu.",
+    "signature": "lamb rogan josh",
+    "mains": [
+      "Chana masala",
+      "palak paneer",
+      "Tandoori chicken",
+      "lamb rogan josh"
+    ],
+    "prices": {
+      "Chana masala": 230,
+      "palak paneer": 330,
+      "garlic naan": 105,
+      "mushroom tikka": 290,
+      "Tandoori chicken": 370,
+      "lamb rogan josh": 480
+    }
   },
   {
     "id": 3,
@@ -45,7 +80,25 @@
     "nonVeg": [
       "Chicken Alfredo",
       "pepperoni pizza"
-    ]
+    ],
+    "neighborhood": "Civil Lines",
+    "description": "A relaxed Italian kitchen in Civil Lines where Margherita pizza and pesto pasta are the dishes to order.",
+    "signature": "Margherita pizza",
+    "mains": [
+      "Margherita pizza",
+      "pesto pasta",
+      "mushroom risotto",
+      "Chicken Alfredo",
+      "pepperoni pizza"
+    ],
+    "prices": {
+      "Margherita pizza": 290,
+      "pesto pasta": 270,
+      "caprese salad": 245,
+      "mushroom risotto": 370,
+      "Chicken Alfredo": 310,
+      "pepperoni pizza": 430
+    }
   },
   {
     "id": 4,
@@ -61,7 +114,25 @@
     "nonVeg": [
       "Chicken korma",
       "fish curry"
-    ]
+    ],
+    "neighborhood": "Dugri",
+    "description": "North Indian flavours in Dugri, from Veg biryani to malai kofta — cooked fresh and served generously.",
+    "signature": "Veg biryani",
+    "mains": [
+      "Veg biryani",
+      "malai kofta",
+      "bhindi masala",
+      "Chicken korma",
+      "fish curry"
+    ],
+    "prices": {
+      "Veg biryani": 350,
+      "malai kofta": 210,
+      "bhindi masala": 290,
+      "jeera rice": 140,
+      "Chicken korma": 410,
+      "fish curry": 480
+    }
   },
   {
     "id": 5,
@@ -77,7 +148,22 @@
     "nonVeg": [
       "Chicken momos",
       "chilli chicken"
-    ]
+    ],
+    "neighborhood": "Haibowal",
+    "description": "An Asian kitchen in Haibowal, best known for its Hakka noodles and fried rice.",
+    "signature": "Hakka noodles",
+    "mains": [
+      "Hakka noodles",
+      "fried rice"
+    ],
+    "prices": {
+      "Hakka noodles": 270,
+      "chilli paneer": 170,
+      "vegetable momos": 270,
+      "fried rice": 290,
+      "Chicken momos": 290,
+      "chilli chicken": 380
+    }
   },
   {
     "id": 6,
@@ -93,7 +179,24 @@
     "nonVeg": [
       "Crispy chicken burger",
       "grilled fish"
-    ]
+    ],
+    "neighborhood": "Sarabha Nagar",
+    "description": "Sarabha Nagar's go-to spot for American comfort food, with Veggie burger and mac and cheese leading the menu.",
+    "signature": "Veggie burger",
+    "mains": [
+      "Veggie burger",
+      "mac and cheese",
+      "Crispy chicken burger",
+      "grilled fish"
+    ],
+    "prices": {
+      "Veggie burger": 310,
+      "loaded fries": 220,
+      "mac and cheese": 310,
+      "garden salad": 245,
+      "Crispy chicken burger": 390,
+      "grilled fish": 570
+    }
   },
   {
     "id": 7,
@@ -109,7 +212,24 @@
     "nonVeg": [
       "Chicken satay",
       "prawn curry"
-    ]
+    ],
+    "neighborhood": "BRS Nagar",
+    "description": "A relaxed Asian kitchen in BRS Nagar where Pad Thai with tofu and green curry vegetables are the dishes to order.",
+    "signature": "Pad Thai with tofu",
+    "mains": [
+      "Pad Thai with tofu",
+      "green curry vegetables",
+      "basil fried rice",
+      "prawn curry"
+    ],
+    "prices": {
+      "Pad Thai with tofu": 290,
+      "green curry vegetables": 350,
+      "spring rolls": 210,
+      "basil fried rice": 350,
+      "Chicken satay": 320,
+      "prawn curry": 450
+    }
   },
   {
     "id": 8,
@@ -125,7 +245,23 @@
     "nonVeg": [
       "Chicken shawarma",
       "lamb kebab"
-    ]
+    ],
+    "neighborhood": "Pakhowal Road",
+    "description": "Mediterranean flavours in Pakhowal Road, from hummus platter to Falafel wrap — cooked fresh and served generously.",
+    "signature": "hummus platter",
+    "mains": [
+      "Falafel wrap",
+      "spinach pie",
+      "Chicken shawarma"
+    ],
+    "prices": {
+      "Falafel wrap": 290,
+      "hummus platter": 190,
+      "spinach pie": 270,
+      "roasted cauliflower": 170,
+      "Chicken shawarma": 290,
+      "lamb kebab": 260
+    }
   },
   {
     "id": 9,
@@ -141,7 +277,24 @@
     "nonVeg": [
       "Chicken tikka masala",
       "mutton curry"
-    ]
+    ],
+    "neighborhood": "Hambran Road",
+    "description": "A North Indian kitchen in Hambran Road, best known for its Chicken tikka masala and Rajma chawal.",
+    "signature": "Chicken tikka masala",
+    "mains": [
+      "Rajma chawal",
+      "paneer butter masala",
+      "Chicken tikka masala",
+      "mutton curry"
+    ],
+    "prices": {
+      "Rajma chawal": 250,
+      "paneer butter masala": 370,
+      "veg cutlet": 230,
+      "tawa roti": 60,
+      "Chicken tikka masala": 430,
+      "mutton curry": 570
+    }
   },
   {
     "id": 10,
@@ -157,7 +310,25 @@
     "nonVeg": [
       "Chicken ramen",
       "shrimp noodles"
-    ]
+    ],
+    "neighborhood": "Kitchlu Nagar",
+    "description": "Kitchlu Nagar's go-to spot for Asian comfort food, with Veg ramen and tofu stir-fry leading the menu.",
+    "signature": "Veg ramen",
+    "mains": [
+      "Veg ramen",
+      "tofu stir-fry",
+      "sesame noodles",
+      "Chicken ramen",
+      "shrimp noodles"
+    ],
+    "prices": {
+      "Veg ramen": 290,
+      "tofu stir-fry": 310,
+      "sesame noodles": 230,
+      "edamame": 250,
+      "Chicken ramen": 430,
+      "shrimp noodles": 540
+    }
   },
   {
     "id": 11,
@@ -173,7 +344,24 @@
     "nonVeg": [
       "Chicken tacos",
       "beef burrito"
-    ]
+    ],
+    "neighborhood": "Gill Road",
+    "description": "A relaxed American kitchen in Gill Road where bean burrito and Cheese quesadilla are the dishes to order.",
+    "signature": "bean burrito",
+    "mains": [
+      "Cheese quesadilla",
+      "bean burrito",
+      "Chicken tacos",
+      "beef burrito"
+    ],
+    "prices": {
+      "Cheese quesadilla": 370,
+      "bean burrito": 290,
+      "nachos": 230,
+      "corn salad": 170,
+      "Chicken tacos": 410,
+      "beef burrito": 510
+    }
   },
   {
     "id": 12,
@@ -189,7 +377,22 @@
     "nonVeg": [
       "Chicken Chettinad",
       "fish fry"
-    ]
+    ],
+    "neighborhood": "Rani Jhansi Road",
+    "description": "South Indian flavours in Rani Jhansi Road, from Dosa to Chicken Chettinad — cooked fresh and served generously.",
+    "signature": "Dosa",
+    "mains": [
+      "Dosa",
+      "Chicken Chettinad"
+    ],
+    "prices": {
+      "Dosa": 330,
+      "idli sambar": 170,
+      "lemon rice": 210,
+      "curd rice": 190,
+      "Chicken Chettinad": 290,
+      "fish fry": 230
+    }
   },
   {
     "id": 13,
@@ -205,7 +408,23 @@
     "nonVeg": [
       "BBQ chicken wings",
       "beef steak"
-    ]
+    ],
+    "neighborhood": "Rajguru Nagar",
+    "description": "An American kitchen in Rajguru Nagar, best known for its beef steak and Grilled vegetable sandwich.",
+    "signature": "beef steak",
+    "mains": [
+      "Grilled vegetable sandwich",
+      "spinach pasta",
+      "beef steak"
+    ],
+    "prices": {
+      "Grilled vegetable sandwich": 250,
+      "tomato soup": 150,
+      "baked potato": 220,
+      "spinach pasta": 330,
+      "BBQ chicken wings": 380,
+      "beef steak": 480
+    }
   },
   {
     "id": 14,
@@ -221,7 +440,23 @@
     "nonVeg": [
       "Chicken roll",
       "seekh kebab"
-    ]
+    ],
+    "neighborhood": "Mall Road",
+    "description": "Mall Road's go-to spot for Street Food comfort food, with Pav bhaji and paneer roll leading the menu.",
+    "signature": "Pav bhaji",
+    "mains": [
+      "Pav bhaji",
+      "paneer roll",
+      "Chicken roll"
+    ],
+    "prices": {
+      "Pav bhaji": 290,
+      "paneer roll": 370,
+      "vegetable pakora": 170,
+      "masala fries": 220,
+      "Chicken roll": 390,
+      "seekh kebab": 290
+    }
   },
   {
     "id": 15,
@@ -237,7 +472,25 @@
     "nonVeg": [
       "Chicken vindaloo",
       "lamb biryani"
-    ]
+    ],
+    "neighborhood": "Guru Nanak Dev Nagar",
+    "description": "A relaxed North Indian kitchen in Guru Nanak Dev Nagar where lamb biryani and Veg korma are the dishes to order.",
+    "signature": "lamb biryani",
+    "mains": [
+      "Veg korma",
+      "dal tadka",
+      "peas pulao",
+      "Chicken vindaloo",
+      "lamb biryani"
+    ],
+    "prices": {
+      "Veg korma": 270,
+      "dal tadka": 310,
+      "stuffed paratha": 105,
+      "peas pulao": 230,
+      "Chicken vindaloo": 290,
+      "lamb biryani": 540
+    }
   },
   {
     "id": 16,
@@ -253,7 +506,23 @@
     "nonVeg": [
       "Tuna sandwich",
       "grilled salmon"
-    ]
+    ],
+    "neighborhood": "Model Town",
+    "description": "Mediterranean flavours in Model Town, from grilled salmon to roasted vegetable bowl — cooked fresh and served generously.",
+    "signature": "grilled salmon",
+    "mains": [
+      "roasted vegetable bowl",
+      "Tuna sandwich",
+      "grilled salmon"
+    ],
+    "prices": {
+      "Avocado toast": 170,
+      "Greek salad": 170,
+      "roasted vegetable bowl": 290,
+      "lentil soup": 230,
+      "Tuna sandwich": 510,
+      "grilled salmon": 510
+    }
   },
   {
     "id": 17,
@@ -269,7 +538,25 @@
     "nonVeg": [
       "Kung pao chicken",
       "garlic prawns"
-    ]
+    ],
+    "neighborhood": "Ferozepur Road",
+    "description": "An Asian kitchen in Ferozepur Road, best known for its Schezwan noodles and tofu fried rice.",
+    "signature": "Schezwan noodles",
+    "mains": [
+      "Schezwan noodles",
+      "tofu fried rice",
+      "veg dumplings",
+      "Kung pao chicken",
+      "garlic prawns"
+    ],
+    "prices": {
+      "Schezwan noodles": 330,
+      "tofu fried rice": 250,
+      "crispy corn": 250,
+      "veg dumplings": 290,
+      "Kung pao chicken": 310,
+      "garlic prawns": 570
+    }
   },
   {
     "id": 18,
@@ -285,7 +572,22 @@
     "nonVeg": [
       "Chicken sausage plate",
       "bacon sandwich"
-    ]
+    ],
+    "neighborhood": "Shastri Nagar",
+    "description": "Shastri Nagar's go-to spot for American comfort food, with Chicken sausage plate and bacon sandwich leading the menu.",
+    "signature": "Chicken sausage plate",
+    "mains": [
+      "Chicken sausage plate",
+      "bacon sandwich"
+    ],
+    "prices": {
+      "Avocado toast": 170,
+      "grilled tomatoes": 210,
+      "sautéed mushrooms": 250,
+      "hash browns": 160,
+      "Chicken sausage plate": 350,
+      "bacon sandwich": 350
+    }
   },
   {
     "id": 19,
@@ -301,7 +603,24 @@
     "nonVeg": [
       "Chicken kebab",
       "mutton keema"
-    ]
+    ],
+    "neighborhood": "Civil Lines",
+    "description": "A relaxed North Indian kitchen in Civil Lines where Paneer lababdar and baingan bharta are the dishes to order.",
+    "signature": "Paneer lababdar",
+    "mains": [
+      "Paneer lababdar",
+      "baingan bharta",
+      "dal fry",
+      "mutton keema"
+    ],
+    "prices": {
+      "Paneer lababdar": 370,
+      "baingan bharta": 230,
+      "dal fry": 230,
+      "vegetable kebab": 290,
+      "Chicken kebab": 320,
+      "mutton keema": 450
+    }
   },
   {
     "id": 20,
@@ -317,7 +636,24 @@
     "nonVeg": [
       "Chicken pizza",
       "meatball pasta"
-    ]
+    ],
+    "neighborhood": "Dugri",
+    "description": "Italian flavours in Dugri, from Four-cheese pizza to spinach lasagna — cooked fresh and served generously.",
+    "signature": "Four-cheese pizza",
+    "mains": [
+      "Four-cheese pizza",
+      "spinach lasagna",
+      "Chicken pizza",
+      "meatball pasta"
+    ],
+    "prices": {
+      "Four-cheese pizza": 330,
+      "garlic bread": 105,
+      "spinach lasagna": 270,
+      "garden salad": 245,
+      "Chicken pizza": 330,
+      "meatball pasta": 330
+    }
   },
   {
     "id": 21,
@@ -333,7 +669,23 @@
     "nonVeg": [
       "Chicken rice bowl",
       "shrimp salad"
-    ]
+    ],
+    "neighborhood": "Haibowal",
+    "description": "A Mediterranean kitchen in Haibowal, best known for its falafel salad and tofu bowl.",
+    "signature": "falafel salad",
+    "mains": [
+      "tofu bowl",
+      "vegetable wrap",
+      "Chicken rice bowl"
+    ],
+    "prices": {
+      "Broccoli soup": 170,
+      "tofu bowl": 230,
+      "falafel salad": 245,
+      "vegetable wrap": 210,
+      "Chicken rice bowl": 350,
+      "shrimp salad": 260
+    }
   },
   {
     "id": 22,
@@ -349,7 +701,24 @@
     "nonVeg": [
       "Chicken fried rice",
       "fish in chilli sauce"
-    ]
+    ],
+    "neighborhood": "Sarabha Nagar",
+    "description": "Sarabha Nagar's go-to spot for Asian comfort food, with Veg chow mein and sweet-and-sour tofu leading the menu.",
+    "signature": "Veg chow mein",
+    "mains": [
+      "Veg chow mein",
+      "sweet-and-sour tofu",
+      "mushroom fried rice",
+      "Chicken fried rice"
+    ],
+    "prices": {
+      "Veg chow mein": 270,
+      "sweet-and-sour tofu": 270,
+      "vegetable spring rolls": 190,
+      "mushroom fried rice": 330,
+      "Chicken fried rice": 310,
+      "fish in chilli sauce": 290
+    }
   },
   {
     "id": 23,
@@ -365,7 +734,25 @@
     "nonVeg": [
       "Chicken curry",
       "egg curry"
-    ]
+    ],
+    "neighborhood": "BRS Nagar",
+    "description": "A relaxed North Indian kitchen in BRS Nagar where Chicken curry and paneer bhurji are the dishes to order.",
+    "signature": "Chicken curry",
+    "mains": [
+      "paneer bhurji",
+      "chole bhature",
+      "vegetable pulao",
+      "Chicken curry",
+      "egg curry"
+    ],
+    "prices": {
+      "Aloo paratha": 105,
+      "paneer bhurji": 270,
+      "chole bhature": 310,
+      "vegetable pulao": 350,
+      "Chicken curry": 310,
+      "egg curry": 430
+    }
   },
   {
     "id": 24,
@@ -381,7 +768,25 @@
     "nonVeg": [
       "Lamb kofta",
       "chicken kebab"
-    ]
+    ],
+    "neighborhood": "Pakhowal Road",
+    "description": "Mediterranean flavours in Pakhowal Road, from chicken kebab to Roasted pepper stew — cooked fresh and served generously.",
+    "signature": "chicken kebab",
+    "mains": [
+      "Roasted pepper stew",
+      "halloumi wrap",
+      "tabbouleh",
+      "lentil pilaf",
+      "Lamb kofta"
+    ],
+    "prices": {
+      "Roasted pepper stew": 210,
+      "halloumi wrap": 290,
+      "tabbouleh": 310,
+      "lentil pilaf": 270,
+      "Lamb kofta": 510,
+      "chicken kebab": 260
+    }
   },
   {
     "id": 25,
@@ -397,7 +802,25 @@
     "nonVeg": [
       "Kadai chicken",
       "prawn masala"
-    ]
+    ],
+    "neighborhood": "Hambran Road",
+    "description": "A North Indian kitchen in Hambran Road, best known for its Kadai paneer and dal palak.",
+    "signature": "Kadai paneer",
+    "mains": [
+      "Kadai paneer",
+      "dal palak",
+      "veg kofta",
+      "Kadai chicken",
+      "prawn masala"
+    ],
+    "prices": {
+      "Kadai paneer": 350,
+      "dal palak": 230,
+      "veg kofta": 330,
+      "butter naan": 75,
+      "Kadai chicken": 410,
+      "prawn masala": 480
+    }
   },
   {
     "id": 26,
@@ -413,7 +836,24 @@
     "nonVeg": [
       "Chicken pot pie",
       "turkey sandwich"
-    ]
+    ],
+    "neighborhood": "Kitchlu Nagar",
+    "description": "Kitchlu Nagar's go-to spot for American comfort food, with grilled cheese and tomato basil pasta leading the menu.",
+    "signature": "grilled cheese",
+    "mains": [
+      "grilled cheese",
+      "tomato basil pasta",
+      "Chicken pot pie",
+      "turkey sandwich"
+    ],
+    "prices": {
+      "Fruit bowl": 295,
+      "grilled cheese": 370,
+      "tomato basil pasta": 350,
+      "sweet potato fries": 140,
+      "Chicken pot pie": 390,
+      "turkey sandwich": 370
+    }
   },
   {
     "id": 27,
@@ -429,7 +869,25 @@
     "nonVeg": [
       "Chicken 65",
       "fish biryani"
-    ]
+    ],
+    "neighborhood": "Gill Road",
+    "description": "A relaxed South Indian kitchen in Gill Road where masala dosa and matar paneer are the dishes to order.",
+    "signature": "masala dosa",
+    "mains": [
+      "matar paneer",
+      "veg thali",
+      "masala dosa",
+      "Chicken 65",
+      "fish biryani"
+    ],
+    "prices": {
+      "Samosa chaat": 170,
+      "matar paneer": 370,
+      "veg thali": 370,
+      "masala dosa": 310,
+      "Chicken 65": 430,
+      "fish biryani": 570
+    }
   },
   {
     "id": 28,
@@ -445,7 +903,25 @@
     "nonVeg": [
       "Chicken Parmesan",
       "seafood pasta"
-    ]
+    ],
+    "neighborhood": "Rani Jhansi Road",
+    "description": "Italian flavours in Rani Jhansi Road, from Mushroom pizza to pesto gnocchi — cooked fresh and served generously.",
+    "signature": "Mushroom pizza",
+    "mains": [
+      "Mushroom pizza",
+      "pesto gnocchi",
+      "minestrone",
+      "Chicken Parmesan",
+      "seafood pasta"
+    ],
+    "prices": {
+      "Mushroom pizza": 370,
+      "pesto gnocchi": 290,
+      "roasted peppers": 270,
+      "minestrone": 270,
+      "Chicken Parmesan": 350,
+      "seafood pasta": 480
+    }
   },
   {
     "id": 29,
@@ -461,7 +937,24 @@
     "nonVeg": [
       "Salmon sushi",
       "chicken teriyaki"
-    ]
+    ],
+    "neighborhood": "Rajguru Nagar",
+    "description": "An Asian kitchen in Rajguru Nagar, best known for its vegetable sushi and Tofu bao.",
+    "signature": "vegetable sushi",
+    "mains": [
+      "Tofu bao",
+      "vegetable sushi",
+      "Salmon sushi",
+      "chicken teriyaki"
+    ],
+    "prices": {
+      "Tofu bao": 350,
+      "vegetable sushi": 250,
+      "miso soup": 190,
+      "sesame cucumber salad": 270,
+      "Salmon sushi": 480,
+      "chicken teriyaki": 410
+    }
   },
   {
     "id": 30,
@@ -477,7 +970,23 @@
     "nonVeg": [
       "Roast chicken",
       "lamb chops"
-    ]
+    ],
+    "neighborhood": "Mall Road",
+    "description": "Mall Road's go-to spot for American comfort food, with Roast chicken and Vegetable pot pie leading the menu.",
+    "signature": "Roast chicken",
+    "mains": [
+      "Vegetable pot pie",
+      "Roast chicken",
+      "lamb chops"
+    ],
+    "prices": {
+      "Vegetable pot pie": 350,
+      "pumpkin soup": 190,
+      "herb focaccia": 105,
+      "beet salad": 270,
+      "Roast chicken": 390,
+      "lamb chops": 540
+    }
   },
   {
     "id": 31,
@@ -493,7 +1002,25 @@
     "nonVeg": [
       "Chicken jalfrezi",
       "goat curry"
-    ]
+    ],
+    "neighborhood": "Guru Nanak Dev Nagar",
+    "description": "A relaxed North Indian kitchen in Guru Nanak Dev Nagar where vegetable biryani and Paneer jalfrezi are the dishes to order.",
+    "signature": "vegetable biryani",
+    "mains": [
+      "Paneer jalfrezi",
+      "dal bukhara",
+      "vegetable biryani",
+      "Chicken jalfrezi",
+      "goat curry"
+    ],
+    "prices": {
+      "Paneer jalfrezi": 330,
+      "dal bukhara": 330,
+      "vegetable biryani": 290,
+      "onion kulcha": 90,
+      "Chicken jalfrezi": 350,
+      "goat curry": 540
+    }
   },
   {
     "id": 32,
@@ -509,7 +1036,24 @@
     "nonVeg": [
       "Chicken club sandwich",
       "beef burger"
-    ]
+    ],
+    "neighborhood": "Model Town",
+    "description": "American flavours in Model Town, from beef burger to Veggie club sandwich — cooked fresh and served generously.",
+    "signature": "beef burger",
+    "mains": [
+      "Veggie club sandwich",
+      "corn chowder",
+      "Chicken club sandwich",
+      "beef burger"
+    ],
+    "prices": {
+      "Veggie club sandwich": 310,
+      "cheese fries": 220,
+      "corn chowder": 310,
+      "spinach tart": 150,
+      "Chicken club sandwich": 350,
+      "beef burger": 540
+    }
   },
   {
     "id": 33,
@@ -525,7 +1069,25 @@
     "nonVeg": [
       "Beef pho",
       "chicken banh mi"
-    ]
+    ],
+    "neighborhood": "Ferozepur Road",
+    "description": "An Asian kitchen in Ferozepur Road, best known for its lemongrass noodles and Veg pho.",
+    "signature": "lemongrass noodles",
+    "mains": [
+      "Veg pho",
+      "tofu banh mi",
+      "lemongrass noodles",
+      "Beef pho",
+      "chicken banh mi"
+    ],
+    "prices": {
+      "Veg pho": 210,
+      "tofu banh mi": 290,
+      "rice-paper rolls": 170,
+      "lemongrass noodles": 330,
+      "Beef pho": 510,
+      "chicken banh mi": 350
+    }
   },
   {
     "id": 34,
@@ -541,7 +1103,24 @@
     "nonVeg": [
       "Chicken pesto pasta",
       "prawn linguine"
-    ]
+    ],
+    "neighborhood": "Shastri Nagar",
+    "description": "Shastri Nagar's go-to spot for Italian comfort food, with cheese ravioli and Eggplant Parmesan leading the menu.",
+    "signature": "cheese ravioli",
+    "mains": [
+      "Eggplant Parmesan",
+      "cheese ravioli",
+      "Chicken pesto pasta",
+      "prawn linguine"
+    ],
+    "prices": {
+      "Eggplant Parmesan": 210,
+      "cheese ravioli": 310,
+      "mushroom bruschetta": 290,
+      "arugula salad": 295,
+      "Chicken pesto pasta": 290,
+      "prawn linguine": 540
+    }
   },
   {
     "id": 35,
@@ -557,7 +1136,24 @@
     "nonVeg": [
       "Chicken tikka wrap",
       "fish tikka"
-    ]
+    ],
+    "neighborhood": "Civil Lines",
+    "description": "A relaxed North Indian kitchen in Civil Lines where paneer tikka wrap and Palak corn are the dishes to order.",
+    "signature": "paneer tikka wrap",
+    "mains": [
+      "Palak corn",
+      "paneer tikka wrap",
+      "dal khichdi",
+      "Chicken tikka wrap"
+    ],
+    "prices": {
+      "Palak corn": 250,
+      "paneer tikka wrap": 270,
+      "dal khichdi": 290,
+      "veg momos": 170,
+      "Chicken tikka wrap": 330,
+      "fish tikka": 260
+    }
   },
   {
     "id": 36,
@@ -573,7 +1169,24 @@
     "nonVeg": [
       "Pork gyoza",
       "chicken katsu"
-    ]
+    ],
+    "neighborhood": "Dugri",
+    "description": "Asian flavours in Dugri, from veg gyoza to Tofu curry — cooked fresh and served generously.",
+    "signature": "veg gyoza",
+    "mains": [
+      "Tofu curry",
+      "veg gyoza",
+      "Pork gyoza",
+      "chicken katsu"
+    ],
+    "prices": {
+      "Tofu curry": 250,
+      "veg gyoza": 270,
+      "garlic rice": 150,
+      "stir-fried greens": 150,
+      "Pork gyoza": 450,
+      "chicken katsu": 370
+    }
   },
   {
     "id": 37,
@@ -589,7 +1202,24 @@
     "nonVeg": [
       "Chicken schnitzel",
       "beef meatballs"
-    ]
+    ],
+    "neighborhood": "Haibowal",
+    "description": "An American kitchen in Haibowal, best known for its Baked mac and cheese and pesto sandwich.",
+    "signature": "Baked mac and cheese",
+    "mains": [
+      "Baked mac and cheese",
+      "pesto sandwich",
+      "Chicken schnitzel",
+      "beef meatballs"
+    ],
+    "prices": {
+      "Baked mac and cheese": 290,
+      "vegetable soup": 210,
+      "pesto sandwich": 270,
+      "potato wedges": 220,
+      "Chicken schnitzel": 290,
+      "beef meatballs": 540
+    }
   },
   {
     "id": 38,
@@ -605,7 +1235,25 @@
     "nonVeg": [
       "Grilled chicken breast",
       "seared tuna"
-    ]
+    ],
+    "neighborhood": "Sarabha Nagar",
+    "description": "Sarabha Nagar's go-to spot for Italian comfort food, with beetroot risotto and Mushroom flatbread leading the menu.",
+    "signature": "beetroot risotto",
+    "mains": [
+      "Mushroom flatbread",
+      "beetroot risotto",
+      "vegetable tart",
+      "Grilled chicken breast",
+      "seared tuna"
+    ],
+    "prices": {
+      "Mushroom flatbread": 330,
+      "beetroot risotto": 330,
+      "grilled halloumi": 210,
+      "vegetable tart": 230,
+      "Grilled chicken breast": 290,
+      "seared tuna": 510
+    }
   },
   {
     "id": 39,
@@ -621,7 +1269,24 @@
     "nonVeg": [
       "Chicken biryani",
       "lamb seekh kebab"
-    ]
+    ],
+    "neighborhood": "BRS Nagar",
+    "description": "A relaxed North Indian kitchen in BRS Nagar where dal makhani and Shahi paneer are the dishes to order.",
+    "signature": "dal makhani",
+    "mains": [
+      "Shahi paneer",
+      "dal makhani",
+      "veg pulao",
+      "Chicken biryani"
+    ],
+    "prices": {
+      "Shahi paneer": 330,
+      "dal makhani": 230,
+      "tandoori mushroom": 270,
+      "veg pulao": 250,
+      "Chicken biryani": 330,
+      "lamb seekh kebab": 260
+    }
   },
   {
     "id": 40,
@@ -637,7 +1302,25 @@
     "nonVeg": [
       "Chicken Manchurian",
       "shrimp fried rice"
-    ]
+    ],
+    "neighborhood": "Pakhowal Road",
+    "description": "Asian flavours in Pakhowal Road, from garlic noodles to Veg Manchurian — cooked fresh and served generously.",
+    "signature": "garlic noodles",
+    "mains": [
+      "Veg Manchurian",
+      "garlic noodles",
+      "corn fried rice",
+      "Chicken Manchurian",
+      "shrimp fried rice"
+    ],
+    "prices": {
+      "Veg Manchurian": 350,
+      "chilli tofu": 270,
+      "garlic noodles": 310,
+      "corn fried rice": 330,
+      "Chicken Manchurian": 330,
+      "shrimp fried rice": 480
+    }
   },
   {
     "id": 41,
@@ -653,7 +1336,25 @@
     "nonVeg": [
       "Chicken gyro",
       "grilled prawns"
-    ]
+    ],
+    "neighborhood": "Hambran Road",
+    "description": "A Mediterranean kitchen in Hambran Road, best known for its Falafel bowl and spinach wrap.",
+    "signature": "Falafel bowl",
+    "mains": [
+      "Falafel bowl",
+      "spinach wrap",
+      "lentil burger",
+      "Chicken gyro",
+      "grilled prawns"
+    ],
+    "prices": {
+      "Falafel bowl": 330,
+      "avocado salad": 245,
+      "spinach wrap": 350,
+      "lentil burger": 330,
+      "Chicken gyro": 390,
+      "grilled prawns": 540
+    }
   },
   {
     "id": 42,
@@ -669,7 +1370,23 @@
     "nonVeg": [
       "Chicken frankie",
       "mutton kebab"
-    ]
+    ],
+    "neighborhood": "Kitchlu Nagar",
+    "description": "Kitchlu Nagar's go-to spot for Street Food comfort food, with Paneer frankie and veg uttapam leading the menu.",
+    "signature": "Paneer frankie",
+    "mains": [
+      "Paneer frankie",
+      "veg uttapam",
+      "Chicken frankie"
+    ],
+    "prices": {
+      "Paneer frankie": 310,
+      "masala pav": 220,
+      "veg uttapam": 310,
+      "aloo tikki": 160,
+      "Chicken frankie": 370,
+      "mutton kebab": 380
+    }
   },
   {
     "id": 43,
@@ -685,7 +1402,26 @@
     "nonVeg": [
       "Butter chicken",
       "fish masala"
-    ]
+    ],
+    "neighborhood": "Gill Road",
+    "description": "A relaxed North Indian kitchen in Gill Road where Butter chicken and Vegetable korma are the dishes to order.",
+    "signature": "Butter chicken",
+    "mains": [
+      "Vegetable korma",
+      "paneer pulao",
+      "dal tadka",
+      "stuffed capsicum",
+      "Butter chicken",
+      "fish masala"
+    ],
+    "prices": {
+      "Vegetable korma": 210,
+      "paneer pulao": 370,
+      "dal tadka": 310,
+      "stuffed capsicum": 310,
+      "Butter chicken": 330,
+      "fish masala": 450
+    }
   },
   {
     "id": 44,
@@ -701,7 +1437,25 @@
     "nonVeg": [
       "Chicken lasagna",
       "shrimp scampi"
-    ]
+    ],
+    "neighborhood": "Rani Jhansi Road",
+    "description": "Italian flavours in Rani Jhansi Road, from Chicken lasagna to Arrabbiata pasta — cooked fresh and served generously.",
+    "signature": "Chicken lasagna",
+    "mains": [
+      "Arrabbiata pasta",
+      "mushroom ravioli",
+      "caprese panini",
+      "Chicken lasagna",
+      "shrimp scampi"
+    ],
+    "prices": {
+      "Arrabbiata pasta": 230,
+      "mushroom ravioli": 330,
+      "garlic knots": 60,
+      "caprese panini": 230,
+      "Chicken lasagna": 350,
+      "shrimp scampi": 540
+    }
   },
   {
     "id": 45,
@@ -717,7 +1471,25 @@
     "nonVeg": [
       "Chicken do pyaza",
       "mutton biryani"
-    ]
+    ],
+    "neighborhood": "Rajguru Nagar",
+    "description": "A North Indian kitchen in Rajguru Nagar, best known for its paneer tikka masala and Chole.",
+    "signature": "paneer tikka masala",
+    "mains": [
+      "Chole",
+      "paneer tikka masala",
+      "jeera aloo",
+      "Chicken do pyaza",
+      "mutton biryani"
+    ],
+    "prices": {
+      "Chole": 250,
+      "paneer tikka masala": 370,
+      "jeera aloo": 230,
+      "peas paratha": 105,
+      "Chicken do pyaza": 370,
+      "mutton biryani": 450
+    }
   },
   {
     "id": 46,
@@ -733,7 +1505,25 @@
     "nonVeg": [
       "Honey chicken",
       "chilli fish"
-    ]
+    ],
+    "neighborhood": "Mall Road",
+    "description": "Mall Road's go-to spot for Asian comfort food, with Tofu noodles and vegetable dumplings leading the menu.",
+    "signature": "Tofu noodles",
+    "mains": [
+      "Tofu noodles",
+      "vegetable dumplings",
+      "bok choy stir-fry",
+      "vegetable fried rice",
+      "Honey chicken"
+    ],
+    "prices": {
+      "Tofu noodles": 230,
+      "vegetable dumplings": 230,
+      "bok choy stir-fry": 330,
+      "vegetable fried rice": 270,
+      "Honey chicken": 430,
+      "chilli fish": 350
+    }
   },
   {
     "id": 47,
@@ -749,7 +1539,24 @@
     "nonVeg": [
       "Chicken panini",
       "ham toastie"
-    ]
+    ],
+    "neighborhood": "Guru Nanak Dev Nagar",
+    "description": "A relaxed American kitchen in Guru Nanak Dev Nagar where veggie panini and Margherita flatbread are the dishes to order.",
+    "signature": "veggie panini",
+    "mains": [
+      "Margherita flatbread",
+      "veggie panini",
+      "Chicken panini",
+      "ham toastie"
+    ],
+    "prices": {
+      "Margherita flatbread": 210,
+      "baked beans on toast": 250,
+      "potato soup": 210,
+      "veggie panini": 310,
+      "Chicken panini": 350,
+      "ham toastie": 410
+    }
   },
   {
     "id": 48,
@@ -765,7 +1572,24 @@
     "nonVeg": [
       "Thai basil chicken",
       "prawn pad Thai"
-    ]
+    ],
+    "neighborhood": "Model Town",
+    "description": "Asian flavours in Model Town, from prawn pad Thai to Coconut vegetable curry — cooked fresh and served generously.",
+    "signature": "prawn pad Thai",
+    "mains": [
+      "Coconut vegetable curry",
+      "pineapple fried rice",
+      "Thai basil chicken",
+      "prawn pad Thai"
+    ],
+    "prices": {
+      "Coconut vegetable curry": 330,
+      "tofu satay": 230,
+      "pineapple fried rice": 250,
+      "papaya salad": 170,
+      "Thai basil chicken": 390,
+      "prawn pad Thai": 450
+    }
   },
   {
     "id": 49,
@@ -781,7 +1605,22 @@
     "nonVeg": [
       "Chicken skewers",
       "lamb burger"
-    ]
+    ],
+    "neighborhood": "Ferozepur Road",
+    "description": "An American kitchen in Ferozepur Road, best known for its mushroom burger and lamb burger.",
+    "signature": "mushroom burger",
+    "mains": [
+      "mushroom burger",
+      "lamb burger"
+    ],
+    "prices": {
+      "Paneer skewers": 250,
+      "grilled corn": 170,
+      "mushroom burger": 210,
+      "herb potatoes": 250,
+      "Chicken skewers": 260,
+      "lamb burger": 510
+    }
   },
   {
     "id": 50,
@@ -797,6 +1636,24 @@
     "nonVeg": [
       "Chicken korma",
       "fish fry"
-    ]
+    ],
+    "neighborhood": "Shastri Nagar",
+    "description": "Shastri Nagar's go-to spot for North Indian comfort food, with Chicken korma and Veg pulao leading the menu.",
+    "signature": "Chicken korma",
+    "mains": [
+      "Veg pulao",
+      "palak paneer",
+      "mixed vegetable curry",
+      "dal fry",
+      "Chicken korma"
+    ],
+    "prices": {
+      "Veg pulao": 250,
+      "palak paneer": 330,
+      "mixed vegetable curry": 250,
+      "dal fry": 230,
+      "Chicken korma": 410,
+      "fish fry": 230
+    }
   }
 ]

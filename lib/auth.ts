@@ -27,7 +27,7 @@ export function isValidEmail(email: string) {
 
 export function safeRedirectPath(
   value: string | null | undefined,
-  fallback = "/"
+  fallback = "/",
 ) {
   if (typeof value !== "string") {
     return fallback;
@@ -37,6 +37,7 @@ export function safeRedirectPath(
 
   if (
     !trimmed.startsWith("/") ||
+    /[\\\x00-\x1f]/.test(trimmed) ||
     trimmed.startsWith("//") ||
     trimmed.startsWith("/\\") ||
     trimmed.startsWith("/login") ||

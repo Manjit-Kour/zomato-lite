@@ -1,203 +1,204 @@
 "use client";
-
-import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
 import { ReceiptEdge } from "@/components/ReceiptEdge";
 import { StarIcon } from "@/components/Stars";
-import type { AuthUser } from "@/lib/types";
+import {
+  categoryKeys,
+  categories,
+  type AuthUser,
+  type Scores,
+} from "@/lib/types";
 
-type ReviewFormProps = {
+function Picker({
+  label,
+  value = 0,
+  pick,
+  optional = false,
+}: {
+  label: string;
+  value?: number;
+  pick: (n: number) => void;
+  optional?: boolean;
+}) {
+  const [hover, setHover] = useState(0);
+  return (
+    <div className={optional ? "picker" : "picker main-picker"}>
+      <span>{label}</span>
+      <div role="group" aria-label={label} onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-label={`${n} star${n === 1 ? "" : "s"}`}
+            aria-pressed={value === n}
+            onMouseEnter={() => setHover(n)}
+            onClick={() => {
+              setHover(0);
+              pick(optional && value === n ? 0 : n);
+            }}
+          >
+            <StarIcon
+              filled={n <= (hover || value)}
+              className={n <= (hover || value) ? "text-accent" : "text-muted"}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ReviewForm({
+  restaurantId,
+  dishId,
+  user,
+  href,
+  next,
+}: {
   restaurantId: number;
+  dishId?: number;
   user: AuthUser | null;
-};
-
-export default function ReviewForm({ restaurantId, user }: ReviewFormProps) {
-  const router = useRouter();
+  href: string;
+  next: string;
+}) {
   const [rating, setRating] = useState(0);
-  const [hovered, setHovered] = useState(0);
+  const [scores, setScores] = useState<Scores>({});
   const [comment, setComment] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const activeRating = hovered || rating;
-  const canSubmit = rating >= 1 && comment.trim().length > 0 && !submitting;
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const token = useRef("");
+  const pending = useRef(false);
+  const valid =
+    rating >= 1 &&
+    rating <= 5 &&
+    comment.trim().length > 0 &&
+    comment.length <= 1000;
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!canSubmit) {
-      return;
-    }
-
-    setSubmitting(true);
-    setError(null);
-
+    if (!valid || pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setError("");
     try {
-      const response = await fetch("/api/reviews", {
+      token.current ||= crypto.randomUUID();
+      const res = await fetch("/api/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           restaurantId,
+          dishId,
           rating,
-          comment: comment.trim(),
+          comment,
+          scores,
+          clientToken: token.current,
         }),
       });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        setError(
-          typeof data.error === "string"
-            ? data.error
-            : "Something went wrong. Please try again."
-        );
-        setSubmitting(false);
+      const body = await res.json();
+      if (res.ok && body.success) {
+        location.replace(href);
         return;
       }
-
-      router.push(`/restaurant/${restaurantId}`);
-      router.refresh();
+      setError(body.error ?? "Could not submit this review. Please try again.");
     } catch {
-      setError("Could not reach the server. Please try again.");
-      setSubmitting(false);
+      setError(
+        "Could not confirm your review. Your draft is here. Please try again.",
+      );
     }
+    pending.current = false;
+    setBusy(false);
   }
-
-  const nextPath = `/review/${restaurantId}`;
-
   return (
     <div className="mt-8">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={submit} className="receipt">
         <ReceiptEdge position="top" />
-        <div className="border-x border-[#E7DFCF] bg-[#FFFDF6] px-5 py-6 sm:px-6">
-          <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        <fieldset disabled={busy} className="slip min-w-0">
+          <legend className="sr-only">Write a review</legend>
+          <div className="row kicker">
             <span>Zomato Lite</span>
-            <span>{user ? "Member copy" : "Guest copy"}</span>
+            <span>{user ? "Member" : "Guest"} copy</span>
           </div>
-
-          <div className="mt-3 flex items-center justify-between gap-3 border-t border-dashed border-[#D9D0BF] pt-3 font-mono text-[11px] text-muted">
-            <span className="uppercase tracking-[0.12em]">Guest</span>
-            <span className="truncate pl-3 text-ink/85">
-              {user ? user.name : "Guest diner"}
-            </span>
-          </div>
-
-          <div className="mt-3 border-t border-dashed border-[#D9D0BF] pt-5">
-            <p
-              id="rating-label"
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
-            >
-              01 / Rate your visit
-            </p>
-            <div
-              role="group"
-              aria-labelledby="rating-label"
-              className="mt-3 flex items-center gap-1"
-              onMouseLeave={() => setHovered(0)}
-            >
-              {[1, 2, 3, 4, 5].map((value) => {
-                const isActive = value <= activeRating;
-                return (
-                  <button
-                    key={value}
-                    type="button"
-                    aria-label={`${value} star${value === 1 ? "" : "s"}`}
-                    aria-pressed={rating === value}
-                    onClick={() => {
-                      setRating(value);
-                      setError(null);
-                    }}
-                    onMouseEnter={() => setHovered(value)}
-                    className="rounded-md p-1.5 transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <StarIcon
-                      filled={isActive}
-                      className={`h-9 w-9 transition-colors ${
-                        isActive ? "text-accent" : "text-stone-300"
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-            <p
-              className="mt-1.5 h-5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
-              aria-live="polite"
-            >
-              {rating > 0 ? `${rating} out of 5` : "Tap a star to rate"}
+          <p className="small mt-3">Review by {user?.name ?? "Guest diner"}</p>
+          <div className="rule">
+            <Picker
+              label={dishId ? "Rate this dish" : "Overall rating"}
+              value={rating}
+              pick={setRating}
+            />
+            <p className="small" aria-live="polite">
+              {rating ? `${rating} out of 5` : "Choose 1 to 5 stars"}
             </p>
           </div>
-
-          <div className="mt-6 border-t border-dashed border-[#D9D0BF] pt-5">
-            <label
-              htmlFor="comment"
-              className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
-            >
-              02 / Leave a note
-            </label>
+          {!dishId && (
+            <details className="rule">
+              <summary>
+                Rate by category <span className="small">(optional)</span>
+              </summary>
+              <p className="small">
+                Skip any category or tap the selected star again to clear it.
+              </p>
+              {categoryKeys.map((k) => (
+                <Picker
+                  key={k}
+                  optional
+                  label={categories[k]}
+                  value={scores[k]}
+                  pick={(n) =>
+                    setScores((prev) => {
+                      const updated = { ...prev };
+                      if (n) updated[k] = n;
+                      else delete updated[k];
+                      return updated;
+                    })
+                  }
+                />
+              ))}
+            </details>
+          )}
+          <div className="rule">
+            <label htmlFor="comment">Comment</label>
             <textarea
               id="comment"
-              name="comment"
               rows={4}
               value={comment}
-              onChange={(event) => {
-                setComment(event.target.value);
-                setError(null);
-              }}
-              placeholder="What stood out? The food, the service, the wait..."
-              className="mt-3 w-full resize-none border-b border-dashed border-[#D9D0BF] bg-transparent px-0 py-2 font-mono text-[13px] leading-[1.75] text-ink outline-none transition placeholder:text-muted/55 focus:border-accent"
+              onChange={(e) => setComment(e.target.value)}
+              required
+              aria-describedby="counter"
+              aria-invalid={comment.length > 1000}
+              placeholder={
+                dishId
+                  ? "What did you think of this dish?"
+                  : "What stood out about your visit?"
+              }
             />
+            <p className="small text-right" id="counter">
+              {comment.length > 1000 && (
+                <strong className="text-red-800">Shorten your comment. </strong>
+              )}
+              {comment.length} / 1,000
+            </p>
           </div>
-
           {error && (
-            <p
-              role="alert"
-              className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 font-mono text-xs leading-relaxed text-[#9A3412]"
-            >
+            <p role="alert" className="my-3 text-red-800">
               {error}
             </p>
           )}
-
-          <div className="mt-6 border-t border-dashed border-[#D9D0BF] pt-5">
-            <button
-              type="submit"
-              disabled={!canSubmit}
-              className="inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {submitting ? "Printing bill..." : "Submit review"}
-            </button>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              Thank you · Come again
-            </p>
-          </div>
-        </div>
+          <button
+            className="primary w-full mt-5"
+            type="submit"
+            disabled={!valid || busy}
+          >
+            {busy ? "Submitting…" : "Submit review"}
+          </button>
+        </fieldset>
         <ReceiptEdge position="bottom" />
       </form>
-
       {!user && (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-3.5">
-          <p className="text-[13px] leading-relaxed text-muted">
-            Writing as a guest.{" "}
-            <span className="text-ink">
-              Log in or sign up to sign your bill.
-            </span>
-          </p>
-          <span className="flex items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-            <Link
-              href={`/login?next=${encodeURIComponent(nextPath)}`}
-              className="text-muted underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Log in
-            </Link>
-            <Link
-              href={`/signup?next=${encodeURIComponent(nextPath)}`}
-              className="rounded-lg bg-ink px-3 py-2 text-paper transition hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Sign up
-            </Link>
-          </span>
-        </div>
+        <p className="guest-note">
+          You can review as a guest.{" "}
+          <a href={"/login?next=" + encodeURIComponent(next)}>Log in</a> or{" "}
+          <a href={"/signup?next=" + encodeURIComponent(next)}>sign up</a> to
+          add your name.
+        </p>
       )}
     </div>
   );

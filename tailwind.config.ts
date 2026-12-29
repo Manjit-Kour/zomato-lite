@@ -11,9 +11,9 @@ const config: Config = {
         paper: "#FAF8F4",
         surface: "#FFFDF9",
         ink: "#1C1917",
-        muted: "#78716C",
+        muted: "#635C54",
         line: "#E7E2D9",
-        accent: "#B45309",
+        accent: "#a44318",
         "accent-soft": "#F7EFE4",
       },
       fontFamily: {

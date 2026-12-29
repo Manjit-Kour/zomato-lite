@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import { ReceiptEdge } from "@/components/ReceiptEdge";
 
@@ -11,13 +11,11 @@ type AuthFormProps = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-[#E3D9C6] bg-white/60 px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/50 focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/10";
+  "w-full rounded-lg border border-[#E3D9C6] bg-white/60 px-3.5 py-2.5 text-base text-ink outline-none transition placeholder:text-muted focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/10";
 
-const labelClass =
-  "font-mono text-[10px] uppercase tracking-[0.16em] text-muted";
+const labelClass = "font-mono text-sm uppercase tracking-[0.16em] text-muted";
 
 export function AuthForm({ mode, next }: AuthFormProps) {
-  const router = useRouter();
   const isSignup = mode === "signup";
 
   const [name, setName] = useState("");
@@ -42,7 +40,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          isSignup ? { name, email, password } : { email, password }
+          isSignup ? { name, email, password } : { email, password },
         ),
       });
 
@@ -52,14 +50,13 @@ export function AuthForm({ mode, next }: AuthFormProps) {
         setError(
           typeof data.error === "string"
             ? data.error
-            : "Something went wrong. Please try again."
+            : "Something went wrong. Please try again.",
         );
         setSubmitting(false);
         return;
       }
 
-      router.push(next);
-      router.refresh();
+      window.location.replace(next);
     } catch {
       setError("Could not reach the server. Please try again.");
       setSubmitting(false);
@@ -75,7 +72,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
       <form onSubmit={handleSubmit} noValidate>
         <ReceiptEdge position="top" />
         <div className="border-x border-[#E7DFCF] bg-[#FFFDF6] px-5 py-6 sm:px-6">
-          <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+          <div className="flex items-center justify-between gap-3 font-mono text-sm uppercase tracking-[0.18em] text-muted">
             <span>Zomato Lite</span>
             <span>{isSignup ? "Membership slip" : "Welcome slip"}</span>
           </div>
@@ -130,7 +127,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
                   {isSignup ? "03" : "02"} / Password
                 </label>
                 {isSignup && (
-                  <span className="font-mono text-[10px] text-muted/80">
+                  <span className="font-mono text-sm text-muted/80">
                     At least 8 characters
                   </span>
                 )}
@@ -154,7 +151,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
                   onClick={() => setShowPassword((value) => !value)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted transition hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="absolute min-h-11 min-w-11 right-2 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-muted transition hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -165,7 +162,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
           {error && (
             <p
               role="alert"
-              className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 font-mono text-xs leading-relaxed text-[#9A3412]"
+              className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 font-mono text-sm leading-relaxed text-[#9A3412]"
             >
               {error}
             </p>
@@ -185,7 +182,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
                   ? "Create account"
                   : "Log in"}
             </button>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            <p className="mt-3 text-center font-mono text-sm uppercase tracking-[0.16em] text-muted">
               {isSignup
                 ? "Your name goes on every bill you write"
                 : "Good to see you again"}

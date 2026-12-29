@@ -1,350 +1,434 @@
 "use client";
 
-import Link from "next/link";
-import { useMemo, useState } from "react";
-import { AuthNav } from "@/components/AuthNav";
-import { StarIcon } from "@/components/Stars";
-import { NonVegMark, VegMark } from "@/components/VegNonVegMarks";
-import type { AuthUser, RestaurantListItem } from "@/lib/types";
+import { useEffect, useState } from "react";
+import { AuthNav } from "./AuthNav";
+import { StarIcon } from "./Stars";
+import { NonVegMark, VegMark } from "./VegNonVegMarks";
+import { SaveButton, updatePreference } from "./SaveButton";
+import { ReceiptEdge } from "./ReceiptEdge";
+import {
+  defaultFilters,
+  findRestaurants,
+  matchesDiet,
+  queryString,
+  suggestions,
+  type Filters,
+} from "@/lib/discovery";
+import type {
+  AuthUser,
+  Dish,
+  Preferences,
+  RestaurantListItem,
+} from "@/lib/types";
 
-type RestaurantDashboardProps = {
+type Props = {
   restaurants: RestaurantListItem[];
   user: AuthUser | null;
+  initial: Filters;
+  preferences: Preferences | null;
 };
+function MenuPick({
+  dish,
+  label,
+  href,
+}: {
+  dish: Dish;
+  label: string;
+  href: string;
+}) {
+  return (
+    <a className="pick" href={href}>
+      <span className="kicker">{label}</span>
+      <span className="dish-title">
+        {dish.isVeg ? <VegMark /> : <NonVegMark />}
+        <span>{dish.name}</span>
+      </span>
+      <span className="price">
+        {dish.price ? `₹${dish.price}` : "Price unavailable"}
+      </span>
+    </a>
+  );
+}
 
 export function RestaurantDashboard({
   restaurants,
   user,
-}: RestaurantDashboardProps) {
-  const [query, setQuery] = useState("");
-  const [cuisineFilter, setCuisineFilter] = useState("All");
-
-  const cuisines = useMemo(
-    () => Array.from(new Set(restaurants.map((item) => item.cuisine))),
-    [restaurants]
-  );
-
-  const cuisineCounts = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const restaurant of restaurants) {
-      counts.set(restaurant.cuisine, (counts.get(restaurant.cuisine) ?? 0) + 1);
-    }
-    return counts;
-  }, [restaurants]);
-
-  const normalizedQuery = query.trim().toLowerCase();
-
-  const filtered = useMemo(() => {
-    return restaurants.filter((restaurant) => {
-      if (
-        cuisineFilter !== "All" &&
-        restaurant.cuisine !== cuisineFilter
-      ) {
-        return false;
-      }
-
-      if (!normalizedQuery) {
-        return true;
-      }
-
-      return (
-        restaurant.name.toLowerCase().includes(normalizedQuery) ||
-        restaurant.cuisine.toLowerCase().includes(normalizedQuery) ||
-        restaurant.dishes.some((dish) =>
-          dish.name.toLowerCase().includes(normalizedQuery)
-        )
-      );
-    });
-  }, [restaurants, cuisineFilter, normalizedQuery]);
-
-  const totalDishes = useMemo(
-    () =>
-      restaurants.reduce(
-        (sum, restaurant) => sum + restaurant.dishes.length,
-        0
-      ),
-    [restaurants]
-  );
-
-  const totalReviews = useMemo(
-    () =>
-      restaurants.reduce(
-        (sum, restaurant) => sum + restaurant.totalReviews,
-        0
-      ),
-    [restaurants]
-  );
-
-  const hasActiveFilters = normalizedQuery.length > 0 || cuisineFilter !== "All";
-
-  function clearFilters() {
-    setQuery("");
-    setCuisineFilter("All");
+  initial,
+  preferences,
+}: Props) {
+  const [filters, setFilters] = useState(initial);
+  const [prefs, setPrefs] = useState(preferences);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const results = findRestaurants(restaurants, filters, prefs?.saved ?? []);
+  const cuisines = Array.from(
+    new Set(restaurants.map((r) => r.cuisine)),
+  ).sort();
+  const search = queryString(filters);
+  const q = filters.q.trim().toLowerCase();
+  const count = restaurants.reduce((sum, r) => sum + r.dishes.length, 0);
+  const visits = restaurants.reduce((sum, r) => sum + r.totalReviews, 0);
+  const recs = prefs && !search ? suggestions(restaurants, prefs) : [];
+  const href = (id: number, dish?: number) =>
+    `/restaurant/${id}${queryString(filters, dish)}${dish ? "#dish-" + dish : ""}`;
+  function change(next: Partial<Filters>) {
+    const updated = { ...filters, ...next };
+    setFilters(updated);
+    window.history.replaceState(null, "", "/" + queryString(updated));
   }
 
+  useEffect(() => {
+    // The menu's return link and browser Back both reopen this exact query.
+    function restore() {
+      try {
+        const recent = JSON.parse(
+          sessionStorage.getItem("zl:results") ?? "null",
+        );
+        if (
+          recent?.url === location.search &&
+          Date.now() - recent.time < 3600000
+        ) {
+          sessionStorage.removeItem("zl:results");
+          requestAnimationFrame(() => window.scrollTo(0, recent.y));
+        }
+      } catch {}
+    }
+    restore();
+    function onReturn(e: PageTransitionEvent) {
+      if (e.persisted) {
+        restore();
+        if (user)
+          fetch("/api/preferences", { cache: "no-store" })
+            .then((res) => (res.ok ? res.json() : location.reload()))
+            .then((p) => {
+              if (p) setPrefs(p);
+            })
+            .catch(() => {});
+      }
+    }
+    window.addEventListener("pageshow", onReturn);
+    return () => window.removeEventListener("pageshow", onReturn);
+  }, [user]);
+  function remember(event: React.MouseEvent) {
+    if (!(event.target as Element).closest("a")) return;
+    try {
+      sessionStorage.setItem(
+        "zl:results",
+        JSON.stringify({
+          url: location.search,
+          y: window.scrollY,
+          time: Date.now(),
+        }),
+      );
+    } catch {}
+  }
+
+  async function toggleSuggestions() {
+    if (!prefs || saving) return;
+    setSaving(true);
+    setError("");
+    const enabled = !prefs.enabled;
+    try {
+      if (await updatePreference({ enabled }))
+        setPrefs((p) => p && { ...p, enabled });
+    } catch {
+      setError("Could not change suggestions. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  }
+  function setSaved(id: number, saved: boolean) {
+    setPrefs(
+      (p) =>
+        p && {
+          ...p,
+          saved: saved
+            ? [...new Set([...p.saved, id])]
+            : p.saved.filter((x) => x !== id),
+        },
+    );
+  }
+  const reset = (
+    <button className="text-button" onClick={() => change(defaultFilters)}>
+      Clear filters
+    </button>
+  );
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6 pb-20 pt-8 sm:px-8 sm:pt-12">
-      <header>
-        <div className="flex items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+    <main className="directory" onClickCapture={remember}>
+      <header className="mast">
+        <a className="wordmark" href="/">
+          <svg
+            width="27"
+            height="32"
+            viewBox="0 0 27 32"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            aria-hidden="true"
           >
-            Zomato Lite
-          </Link>
-          <div className="flex items-center gap-3 sm:gap-5">
-            <p className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted md:block">
-              Ludhiana
-            </p>
-            <AuthNav user={user} />
-          </div>
-        </div>
-
-        <div className="mt-12 max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-            The dashboard
-          </p>
-          <h1 className="mt-4 font-serif text-[3rem] leading-[1.02] tracking-[-0.035em] text-ink sm:text-[4rem]">
-            Fifty kitchens.
-            <br />
-            <span className="italic text-ink/75">One honest bill.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
-            Browse every menu, spot the green and red marks at a glance, and
-            read reviews printed the way they should be — on a bill.
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap gap-x-7 gap-y-2 border-y border-line py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          <span>
-            <strong className="font-medium text-ink">
-              {restaurants.length}
-            </strong>{" "}
-            restaurants
-          </span>
-          <span>
-            <strong className="font-medium text-ink">{totalDishes}</strong>{" "}
-            dishes
-          </span>
-          <span>
-            <strong className="font-medium text-ink">{totalReviews}</strong>{" "}
-            reviews
-          </span>
+            <path d="M3 2l3.5 2.5L10 2l3.5 2.5L17 2l3.5 2.5L24 2v28l-3.5-2.5L17 30l-3.5-2.5L10 30l-3.5-2.5L3 30z" />
+            <path d="M8 11h11L8 21h11" />
+          </svg>
+          Zomato Lite
+        </a>
+        <div className="flex items-center gap-5">
+          <span className="kicker hidden sm:block">Ludhiana</span>
+          <AuthNav user={user} next={"/" + search} />
         </div>
       </header>
-
-      <section aria-label="Search and filter restaurants" className="mt-10">
-        <label className="relative block">
+      <div className="hero">
+        <div>
+          <h1>
+            Fifty kitchens.
+            <br />
+            <em>One honest bill.</em>
+          </h1>
+          <p>
+            Explore Ludhiana’s menus, compare prices and read diners’ reviews.
+          </p>
+        </div>
+        <aside className="tally" aria-label="Directory totals">
+          <ReceiptEdge position="top" />
+          <div>
+            <div className="kicker">
+              Ludhiana <span>IN</span>
+            </div>
+            <dl>
+              {[
+                ["Restaurants", restaurants.length],
+                ["Dishes", count],
+                ["Visit reviews", visits],
+              ].map(([title, value]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="barcode" aria-hidden="true" />
+          </div>
+          <ReceiptEdge position="bottom" />
+        </aside>
+      </div>
+      {prefs && !search && (
+        <section className="member-area" aria-label="Suggestions">
+          <div className="row">
+            <h2>
+              {!prefs.enabled
+                ? "Suggestions off"
+                : recs[0]?.reason
+                  ? "For you"
+                  : "Top rated"}
+            </h2>
+            <button
+              className="text-button"
+              disabled={saving}
+              onClick={toggleSuggestions}
+            >
+              Turn suggestions {prefs.enabled ? "off" : "on"}
+            </button>
+          </div>
+          {error && <p role="alert">{error}</p>}
+          {recs.length > 0 && (
+            <div className="recs">
+              {recs.map(({ restaurant: r, reason }) => (
+                <a href={href(r.id)} key={r.id}>
+                  <strong>{r.name} ↗</strong>
+                  <span>
+                    {reason ||
+                      `${r.cuisine} · ${r.averageRating?.toFixed(1)} ★`}
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+          {prefs.enabled && !search && !recs.length && (
+            <p>No new picks right now.</p>
+          )}
+        </section>
+      )}
+      <section aria-label="Search and filter restaurants" className="filters">
+        <label className="search">
           <span className="sr-only">Search restaurants or dishes</span>
           <svg
             viewBox="0 0 24 24"
+            width="22"
+            height="22"
             aria-hidden="true"
-            className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
           >
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="M16 16l4.2 4.2" />
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15.5 15.5 5.5 5.5" />
           </svg>
           <input
-            type="text"
-            inputMode="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search restaurants or dishes..."
-            autoComplete="off"
-            className="w-full rounded-xl border border-line bg-surface py-3 pl-11 pr-11 text-sm text-ink outline-none transition placeholder:text-muted/65 focus:border-ink/35 focus:ring-2 focus:ring-ink/5"
+            type="search"
+            maxLength={150}
+            placeholder="Search restaurants or dishes"
+            value={filters.q}
+            onChange={(e) => change({ q: e.target.value })}
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-lg leading-none text-muted transition hover:bg-paper hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              ×
-            </button>
-          )}
         </label>
-
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Cuisine filter">
-          <button
-            type="button"
-            aria-pressed={cuisineFilter === "All"}
-            onClick={() => setCuisineFilter("All")}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-              cuisineFilter === "All"
-                ? "border-ink bg-ink text-paper"
-                : "border-line bg-surface text-muted hover:border-ink/30 hover:text-ink"
-            }`}
-          >
-            All
-            <span
-              className={
-                cuisineFilter === "All" ? "text-paper/60" : "text-muted/60"
-              }
+        <div className="controls">
+          <label>
+            Cuisine
+            <select
+              value={filters.cuisine}
+              onChange={(e) => change({ cuisine: e.target.value })}
             >
-              {restaurants.length}
-            </span>
-          </button>
-
-          {cuisines.map((cuisine) => {
-            const active = cuisineFilter === cuisine;
-            return (
-              <button
-                key={cuisine}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCuisineFilter(cuisine)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  active
-                    ? "border-ink bg-ink text-paper"
-                    : "border-line bg-surface text-muted hover:border-ink/30 hover:text-ink"
-                }`}
-              >
-                {cuisine}
-                <span className={active ? "text-paper/60" : "text-muted/60"}>
-                  {cuisineCounts.get(cuisine) ?? 0}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-5 flex items-center justify-between gap-3 text-xs text-muted">
-          <p aria-live="polite">
-            Showing{" "}
-            <span className="font-medium text-ink">{filtered.length}</span> of{" "}
-            {restaurants.length} restaurants
-          </p>
-          {hasActiveFilters && (
-            <button
-              type="button"
-              onClick={clearFilters}
-              className="font-mono text-[10px] uppercase tracking-[0.14em] underline decoration-line underline-offset-4 transition hover:text-ink hover:decoration-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              <option value="">All cuisines</option>
+              {cuisines.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Diet
+            <select
+              value={filters.diet}
+              onChange={(e) => change({ diet: e.target.value })}
             >
-              Clear filters
-            </button>
-          )}
+              <option value="">All</option>
+              <option value="veg">Veg options</option>
+              <option value="nonVeg">Non-veg options</option>
+            </select>
+          </label>
+          <label>
+            Cost for two
+            <select
+              value={filters.budget}
+              onChange={(e) => change({ budget: e.target.value })}
+            >
+              <option value="">Any budget</option>
+              {[400, 600, 800, 1000].map((n) => (
+                <option key={n} value={n}>
+                  Up to ₹{n}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Sort by
+            <select
+              value={filters.sort}
+              onChange={(e) => change({ sort: e.target.value })}
+            >
+              <option value="">Default</option>
+              <option value="rating">Highest rated</option>
+              <option value="reviews">Most reviewed</option>
+            </select>
+          </label>
         </div>
       </section>
-
-      {filtered.length > 0 ? (
-        <section
-          aria-label="Restaurants"
-          className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {filtered.map((restaurant) => {
-            const matchingDishes = normalizedQuery
-              ? restaurant.dishes.filter((dish) =>
-                  dish.name.toLowerCase().includes(normalizedQuery)
-                )
-              : [];
-            const firstVeg = restaurant.dishes.find((dish) => dish.isVeg);
-            const firstNonVeg = restaurant.dishes.find((dish) => !dish.isVeg);
-
-            return (
-              <Link
-                key={restaurant.id}
-                href={`/restaurant/${restaurant.id}`}
-                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                    {String(restaurant.id).padStart(2, "0")}
-                  </span>
-                  <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                    {restaurant.cuisine}
-                  </span>
-                </div>
-
-                <h2 className="mt-4 font-serif text-[1.45rem] leading-[1.15] tracking-[-0.01em] text-ink">
-                  {restaurant.name}
-                </h2>
-
-                <div className="mt-2 flex items-center gap-2 text-xs text-muted">
-                  {restaurant.averageRating !== null ? (
-                    <>
-                      <StarIcon filled className="h-3.5 w-3.5 text-accent" />
-                      <span className="font-medium text-ink">
-                        {restaurant.averageRating}
-                      </span>
-                      <span>
-                        ({restaurant.totalReviews}{" "}
-                        {restaurant.totalReviews === 1 ? "review" : "reviews"})
-                      </span>
-                    </>
-                  ) : (
-                    <span>No reviews yet</span>
-                  )}
-                </div>
-
-                <div className="mt-4 flex items-center gap-4 border-t border-dashed border-line pt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <VegMark className="h-3.5 w-3.5" />
-                    {restaurant.vegCount} veg
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <NonVegMark className="h-3.5 w-3.5" />
-                    {restaurant.nonVegCount} non-veg
-                  </span>
-                </div>
-
-                {matchingDishes.length > 0 ? (
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {matchingDishes.slice(0, 3).map((dish) => (
-                      <span
-                        key={dish.id}
-                        className="inline-flex items-center gap-1 rounded-full bg-paper px-2 py-1 text-[11px] text-ink/80"
-                      >
-                        {dish.isVeg ? (
-                          <VegMark className="h-3 w-3" />
-                        ) : (
-                          <NonVegMark className="h-3 w-3" />
-                        )}
-                        {dish.name}
-                      </span>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="mt-3 line-clamp-1 text-[12px] text-muted/90">
-                    {firstVeg?.name} · {firstNonVeg?.name}
-                  </p>
-                )}
-
-                <div className="mt-4 flex items-center justify-between gap-3 pt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition group-hover:text-ink">
-                  <span>View menu &amp; bills</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-sm transition-transform duration-200 group-hover:translate-x-0.5"
-                  >
-                    →
-                  </span>
-                </div>
-              </Link>
-            );
-          })}
+      <div className="list-head row">
+        <div className="flex flex-wrap items-center gap-x-4">
+          <h2 aria-live="polite">
+            {results.length} {filters.saved ? "saved " : ""}restaurant
+            {results.length === 1 ? "" : "s"}
+          </h2>
+          {prefs && (
+            <button
+              className="text-button"
+              aria-pressed={!!filters.saved}
+              onClick={() => change({ saved: filters.saved ? "" : "1" })}
+            >
+              {filters.saved
+                ? "All restaurants"
+                : `Saved (${prefs.saved.length})`}
+            </button>
+          )}
+        </div>
+        {search && !!results.length && reset}
+      </div>
+      {!results.length ? (
+        <section className="empty">
+          <h2>
+            {filters.saved && !prefs?.saved.length
+              ? "No saved restaurants yet"
+              : "No matches"}
+          </h2>
+          <p>
+            {filters.saved && !prefs?.saved.length
+              ? "Choose Save on a restaurant to find it here."
+              : "Try a different dish, cuisine or budget."}
+          </p>
+          {reset}
         </section>
       ) : (
-        <section className="mt-6 rounded-2xl border border-dashed border-line bg-surface px-6 py-16 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            No matches
-          </p>
-          <p className="mt-3 font-serif text-2xl tracking-[-0.01em] text-ink">
-            Nothing on the menu for that search.
-          </p>
-          <p className="mt-2 text-sm text-muted">
-            Try another restaurant name, cuisine or dish.
-          </p>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="mt-6 inline-flex items-center justify-center rounded-lg bg-ink px-5 py-3 text-sm font-medium text-paper transition hover:bg-ink/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Clear filters
-          </button>
+        <section className="restaurant-grid" aria-label="Restaurants">
+          {results.map((r) => {
+            const matching = r.dishes.filter(
+              (d) =>
+                q &&
+                matchesDiet(d, filters.diet) &&
+                d.name.toLowerCase().includes(q),
+            );
+            const featured =
+              r.signature && matchesDiet(r.signature, filters.diet)
+                ? r.signature
+                : null;
+            const pick =
+              matching[0] ??
+              featured ??
+              r.dishes.find((d) => matchesDiet(d, filters.diet));
+            return (
+              <article key={r.id} className="kitchen">
+                <div className="row">
+                  <span className="kicker">{r.cuisine}</span>
+                  <SaveButton
+                    id={r.id}
+                    name={r.name}
+                    href={href(r.id)}
+                    saved={!!prefs?.saved.includes(r.id)}
+                    signedIn={!!user}
+                    onChange={(saved) => setSaved(r.id, saved)}
+                  />
+                </div>
+                <a href={href(r.id)} className="kitchen-name">
+                  <h3>{r.name}</h3>
+                  <p>{r.neighborhood || r.area}</p>
+                </a>
+                <div className="facts">
+                  <span className="score">
+                    <StarIcon filled className="h-4 w-4" />
+                    {r.averageRating?.toFixed(1) ?? "New"}
+                  </span>
+                  <span>
+                    {r.totalReviews} review{r.totalReviews === 1 ? "" : "s"}
+                  </span>
+                  <span className="veg-count">
+                    <VegMark />
+                    {r.vegCount} <NonVegMark />
+                    {r.nonVegCount}
+                  </span>
+                </div>
+                {pick && (
+                  <MenuPick
+                    dish={pick}
+                    label={
+                      pick.isSignature
+                        ? "Signature"
+                        : matching.length
+                          ? "Dish match"
+                          : "On the menu"
+                    }
+                    href={href(r.id, pick.id)}
+                  />
+                )}
+                <a href={href(r.id)} className="menu-link">
+                  {r.costForTwo ? (
+                    <span>About ₹{r.costForTwo} for two</span>
+                  ) : (
+                    <span />
+                  )}
+                  <strong>View menu →</strong>
+                </a>
+              </article>
+            );
+          })}
         </section>
       )}
     </main>

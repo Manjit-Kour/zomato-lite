@@ -1,38 +1,31 @@
 # Zomato Lite
 
-A small restaurant review app built around 50 kitchens, interactive menus, receipt-style reviews and optional accounts so your name can appear on the bills you write.
+[Browse the Ludhiana restaurant directory](https://zomato-lite-nu-three.vercel.app/)
 
-- **Frontend:** Next.js 15 App Router, TypeScript, Tailwind CSS
-- **Backend:** Next.js route handlers with raw SQL via `@neondatabase/serverless`
-- **Database:** Neon Postgres (`users`, `sessions`, `restaurants`, `dishes`, `reviews`)
-- **Auth:** email + password accounts with salted `scrypt` hashes, opaque session tokens stored as SHA-256 hashes in `sessions`, and an `HttpOnly` session cookie (`zl_session`)
+The Next.js App Router site uses TypeScript, Tailwind and Neon Postgres. Guests and signed-in diners can write restaurant and dish reviews. Only signed-in diners can save restaurants or personalise suggestions.
 
-## Screens
+## Development
 
-- `/` — interactive dashboard listing all 50 restaurants, with search by restaurant or dish, cuisine filters, ratings and veg/non-veg counts, plus **Log in / Sign up** in the top-right corner (or the signed-in user's name and **Log out**)
-- `/restaurant/[id]` — menu separated into vegetarian and non-vegetarian sections with green/red packet marks, filter control, and reviews styled as printed bills (signed reviews show the reviewer's name)
-- `/review/[id]` — receipt-style review form with star picker and comment; works as a guest or signs the bill when logged in
-- `/login`, `/signup` — receipt-styled account forms with inline validation; support a safe `?next=` redirect back to the page you came from
+Use Node.js 22.22 or later. Install with `npm ci` and add `DATABASE_URL` to `.env.local`. Use a separate development database.
 
-## APIs
+- Run `npm run db:setup` only on an **empty database**. It creates tables, adds the 50 menus from `db/restaurants.json` and generates sample guest reviews. It stops if the tables already exist.
+- Run `npm run dev` and open [localhost:3000](http://localhost:3000).
+- Run `npm test` for the discovery and pricing tests, then `npm run build` for a production build.
 
-- `POST /api/auth/signup` — validates name, email and password (8+ characters), creates the user and session, sets the session cookie
-- `POST /api/auth/login` — verifies the password against the stored hash and starts a new session
-- `POST /api/auth/logout` — deletes the current session row and clears the cookie
-- `POST /api/reviews` — validates the rating, comment, and restaurant, then inserts one review row; attaches the signed-in user when a valid session cookie is present, otherwise saves a guest review
-- `GET /api/restaurants/[id]` — returns the restaurant, menu grouped as `menu.veg` and `menu.nonVeg`, computed `averageRating` via `AVG(rating)`, `totalReviews` via `COUNT(*)`, the latest review, and the remaining reviews newest first (each with `authorName`, or `null` for guests)
+## Data and navigation
 
-## Local setup
+The dashboard stores search, cuisine, diet, budget, sort and saved view in the URL. The cost for two is twice the median price of the mains. The estimate is omitted if there are no classified mains or a main has no price. A signature dish requires the flag on an existing menu item.
 
-```bash
-npm install
-# Add DATABASE_URL to .env.local
-npm run db:setup
-npm run dev
-```
+Restaurant ratings and category averages come from visit reviews with a null `dish_id`. Each dish score includes only reviews matching both the restaurant and dish. Skipped category ratings remain null. The first response includes the newest receipt and up to ten older ones. The next request uses the last receipt ID as a cursor.
 
-Open http://localhost:3000 in development, or the live dashboard at https://zomato-lite-nu-three.vercel.app/.
+Recommendations use two distinct saved or highly rated restaurants in the same cuisine. A diner’s latest overall rating of four or five counts as highly rated. With less history the list falls back to top-rated restaurants. The suggestions setting and saved list belong to the signed-in account.
 
-`db/restaurants.json` contains the 50 restaurant menus from the source document. `npm run db:setup` **drops and rebuilds every table** (including `users` and `sessions`, so all accounts are removed) and seeds 50 restaurants, 300 dishes and 150 sample guest reviews.
+## Routes
 
-Averages are never stored. Review ratings are facts; the average is computed when the page asks for it.
+- `GET /api/restaurants/[id]` returns the menu, rating summaries, signature, estimated cost and first visit receipts.
+- `GET /api/reviews?restaurantId=1` accepts optional `dishId` and `before` parameters.
+- `POST /api/reviews` accepts `restaurantId`, `rating` and `comment` with optional `dishId`, visit `scores` and a unique `clientToken` reused for retries.
+- `GET /api/preferences` reads the session owner’s saved list, highly rated restaurants and suggestions setting. `PUT /api/preferences` accepts either `{ restaurantId, saved }` or `{ enabled }`.
+- The signup, login and logout endpoints are under `/api/auth`. Session cookies are HTTP-only.
+
+Production already contains the extended schema. Deploy the app to the existing Vercel project with its existing database configuration. Do not run the development seed on production.

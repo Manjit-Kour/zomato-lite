@@ -39,7 +39,7 @@ if (!connectionString) {
 
 const sql = neon(connectionString);
 const restaurants = JSON.parse(
-  readFileSync(path.join(root, "db", "restaurants.json"), "utf8")
+  readFileSync(path.join(root, "db", "restaurants.json"), "utf8"),
 );
 
 function statementsFrom(file) {
@@ -114,31 +114,33 @@ async function main() {
 
   for (const [index, restaurant] of restaurants.entries()) {
     const insertedRestaurant = await sql.query(
-      `INSERT INTO restaurants (name, cuisine, area)
-       VALUES ($1, $2, $3)
+      `INSERT INTO restaurants (name, cuisine, area, neighborhood, description)
+       VALUES ($1, $2, $3, $4, $5)
        RETURNING id`,
-      [restaurant.name, restaurant.cuisine, restaurant.area]
+      [
+        restaurant.name,
+        restaurant.cuisine,
+        restaurant.area,
+        restaurant.neighborhood,
+        restaurant.description,
+      ],
     );
     const restaurantId = insertedRestaurant[0].id;
 
-    let position = 0;
-
-    for (const dishName of restaurant.veg) {
-      position += 1;
+    const dishes = [...restaurant.veg, ...restaurant.nonVeg];
+    for (const [index, name] of dishes.entries()) {
       await sql.query(
-        `INSERT INTO dishes (restaurant_id, name, is_veg, position)
-         VALUES ($1, $2, TRUE, $3)`,
-        [restaurantId, dishName, position]
-      );
-      dishCount += 1;
-    }
-
-    for (const dishName of restaurant.nonVeg) {
-      position += 1;
-      await sql.query(
-        `INSERT INTO dishes (restaurant_id, name, is_veg, position)
-         VALUES ($1, $2, FALSE, $3)`,
-        [restaurantId, dishName, position]
+        `INSERT INTO dishes (restaurant_id, name, is_veg, position, price, is_main, is_signature)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          restaurantId,
+          name,
+          index < restaurant.veg.length,
+          index + 1,
+          restaurant.prices[name] ?? null,
+          restaurant.mains.includes(name),
+          name === restaurant.signature,
+        ],
       );
       dishCount += 1;
     }
@@ -147,27 +149,27 @@ async function main() {
       await sql.query(
         `INSERT INTO reviews (restaurant_id, rating, comment, created_at)
          VALUES ($1, $2, $3, $4)`,
-        [restaurantId, review.rating, review.comment, review.createdAt]
+        [restaurantId, review.rating, review.comment, review.createdAt],
       );
       reviewCount += 1;
     }
   }
 
   const [{ restaurants: restaurantTotal }] = await sql.query(
-    "SELECT COUNT(*)::int AS restaurants FROM restaurants"
+    "SELECT COUNT(*)::int AS restaurants FROM restaurants",
   );
   const [{ dishes: dishTotal }] = await sql.query(
-    "SELECT COUNT(*)::int AS dishes FROM dishes"
+    "SELECT COUNT(*)::int AS dishes FROM dishes",
   );
   const [{ reviews: reviewTotal }] = await sql.query(
-    "SELECT COUNT(*)::int AS reviews FROM reviews"
+    "SELECT COUNT(*)::int AS reviews FROM reviews",
   );
 
   console.log(
-    `Seeded ${restaurantTotal} restaurants, ${dishTotal} dishes and ${reviewTotal} reviews.`
+    `Seeded ${restaurantTotal} restaurants, ${dishTotal} dishes and ${reviewTotal} reviews.`,
   );
   console.log(
-    `Inserted ${dishCount} dishes and ${reviewCount} reviews in this run.`
+    `Inserted ${dishCount} dishes and ${reviewCount} reviews in this run.`,
   );
 }
 
