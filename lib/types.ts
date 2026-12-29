@@ -14,6 +14,7 @@ export type Review = {
   rating: number;
   comment: string;
   createdAt: string;
+  authorName: string | null;
 };
 
 export type RestaurantResponse = {
@@ -38,4 +39,10 @@ export type RestaurantListItem = {
   vegCount: number;
   nonVegCount: number;
   dishes: Dish[];
+};
+
+export type AuthUser = {
+  id: number;
+  name: string;
+  email: string;
 };

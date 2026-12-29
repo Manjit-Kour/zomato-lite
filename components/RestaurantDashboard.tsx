@@ -2,15 +2,20 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { AuthNav } from "@/components/AuthNav";
 import { StarIcon } from "@/components/Stars";
 import { NonVegMark, VegMark } from "@/components/VegNonVegMarks";
-import type { RestaurantListItem } from "@/lib/types";
+import type { AuthUser, RestaurantListItem } from "@/lib/types";
 
 type RestaurantDashboardProps = {
   restaurants: RestaurantListItem[];
+  user: AuthUser | null;
 };
 
-export function RestaurantDashboard({ restaurants }: RestaurantDashboardProps) {
+export function RestaurantDashboard({
+  restaurants,
+  user,
+}: RestaurantDashboardProps) {
   const [query, setQuery] = useState("");
   const [cuisineFilter, setCuisineFilter] = useState("All");
 
@@ -80,13 +85,19 @@ export function RestaurantDashboard({ restaurants }: RestaurantDashboardProps) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-6 pb-20 pt-8 sm:px-8 sm:pt-12">
       <header>
-        <div className="flex items-center justify-between gap-4">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
             Zomato Lite
-          </p>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            Ludhiana
-          </p>
+          </Link>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <p className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted md:block">
+              Ludhiana
+            </p>
+            <AuthNav user={user} />
+          </div>
         </div>
 
         <div className="mt-12 max-w-2xl">

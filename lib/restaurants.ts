@@ -29,6 +29,7 @@ type ReviewRow = {
   rating: number;
   comment: string;
   created_at: string | Date;
+  author_name: string | null;
 };
 
 type RestaurantReviewSummaryRow = {
@@ -141,10 +142,16 @@ export async function getRestaurant(
   `) as RatingSummaryRow[];
 
   const reviews = (await sql`
-    SELECT id, rating, comment, created_at
-    FROM reviews
-    WHERE restaurant_id = ${restaurantId}
-    ORDER BY created_at DESC, id DESC
+    SELECT
+      r.id,
+      r.rating,
+      r.comment,
+      r.created_at,
+      u.name AS author_name
+    FROM reviews r
+    LEFT JOIN users u ON u.id = r.user_id
+    WHERE r.restaurant_id = ${restaurantId}
+    ORDER BY r.created_at DESC, r.id DESC
   `) as ReviewRow[];
 
   const shapedReviews = reviews.map((review) => ({
@@ -152,6 +159,7 @@ export async function getRestaurant(
     rating: review.rating,
     comment: review.comment,
     createdAt: toIsoDate(review.created_at),
+    authorName: review.author_name,
   }));
 
   const summary = summaries[0];

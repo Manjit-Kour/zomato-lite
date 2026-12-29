@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth";
 import { getSql } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -68,9 +69,11 @@ export async function POST(request: Request) {
       );
     }
 
+    const user = await getCurrentUser();
+
     const inserted = (await sql`
-      INSERT INTO reviews (restaurant_id, rating, comment)
-      VALUES (${restaurantId}, ${rating}, ${comment.trim()})
+      INSERT INTO reviews (restaurant_id, user_id, rating, comment)
+      VALUES (${restaurantId}, ${user?.id ?? null}, ${rating}, ${comment.trim()})
       RETURNING id
     `) as { id: number }[];
 

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AuthNav } from "@/components/AuthNav";
 import { MenuCard } from "@/components/MenuCard";
 import { ReviewReceipt } from "@/components/ReviewReceipt";
 import { StarIcon } from "@/components/Stars";
+import { getCurrentUser } from "@/lib/auth";
 import { getRestaurant } from "@/lib/restaurants";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +20,10 @@ export default async function RestaurantPage({
     notFound();
   }
 
-  const restaurant = await getRestaurant(Number(id));
+  const [restaurant, user] = await Promise.all([
+    getRestaurant(Number(id)),
+    getCurrentUser(),
+  ]);
 
   if (!restaurant) {
     notFound();
@@ -38,7 +43,7 @@ export default async function RestaurantPage({
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[600px] flex-col px-6 pb-16 pt-10 sm:pt-16">
-      <div>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -46,6 +51,7 @@ export default async function RestaurantPage({
           <span aria-hidden="true">&larr;</span>
           All restaurants
         </Link>
+        <AuthNav user={user} />
       </div>
 
       <header className="mt-8">

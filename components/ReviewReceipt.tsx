@@ -37,6 +37,13 @@ export function ReviewReceipt({ review, isLatest = false }: ReviewReceiptProps) 
             </time>
           </div>
 
+          <p className="mt-1.5 font-mono text-[11px] text-muted">
+            <span className="uppercase tracking-[0.12em]">Guest:</span>{" "}
+            <span className="text-ink/85">
+              {review.authorName ?? "Guest diner"}
+            </span>
+          </p>
+
           <div className="mt-3 flex items-center justify-between gap-4 border-y border-dashed border-[#D9D0BF] py-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
               Rating
