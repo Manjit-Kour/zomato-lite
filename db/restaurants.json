@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "name": "Saffron Street",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Paneer tikka",
+      "dal makhani",
+      "veg pulao",
+      "aloo gobi"
+    ],
+    "nonVeg": [
+      "Butter chicken",
+      "chicken biryani"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "The Copper Tandoor",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Chana masala",
+      "palak paneer",
+      "garlic naan",
+      "mushroom tikka"
+    ],
+    "nonVeg": [
+      "Tandoori chicken",
+      "lamb rogan josh"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Basil & Brick",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Margherita pizza",
+      "pesto pasta",
+      "caprese salad",
+      "mushroom risotto"
+    ],
+    "nonVeg": [
+      "Chicken Alfredo",
+      "pepperoni pizza"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Moonlight Masala",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg biryani",
+      "malai kofta",
+      "bhindi masala",
+      "jeera rice"
+    ],
+    "nonVeg": [
+      "Chicken korma",
+      "fish curry"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "The Hungry Lantern",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Hakka noodles",
+      "chilli paneer",
+      "vegetable momos",
+      "fried rice"
+    ],
+    "nonVeg": [
+      "Chicken momos",
+      "chilli chicken"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Pepper Grove",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Veggie burger",
+      "loaded fries",
+      "mac and cheese",
+      "garden salad"
+    ],
+    "nonVeg": [
+      "Crispy chicken burger",
+      "grilled fish"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Lotus Leaf Kitchen",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Pad Thai with tofu",
+      "green curry vegetables",
+      "spring rolls",
+      "basil fried rice"
+    ],
+    "nonVeg": [
+      "Chicken satay",
+      "prawn curry"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Ember & Olive",
+    "cuisine": "Mediterranean",
+    "area": "Ludhiana",
+    "veg": [
+      "Falafel wrap",
+      "hummus platter",
+      "spinach pie",
+      "roasted cauliflower"
+    ],
+    "nonVeg": [
+      "Chicken shawarma",
+      "lamb kebab"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Curry Canvas",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Rajma chawal",
+      "paneer butter masala",
+      "veg cutlet",
+      "tawa roti"
+    ],
+    "nonVeg": [
+      "Chicken tikka masala",
+      "mutton curry"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "The Noodle Nest",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg ramen",
+      "tofu stir-fry",
+      "sesame noodles",
+      "edamame"
+    ],
+    "nonVeg": [
+      "Chicken ramen",
+      "shrimp noodles"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Golden Spoon Café",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Cheese quesadilla",
+      "bean burrito",
+      "nachos",
+      "corn salad"
+    ],
+    "nonVeg": [
+      "Chicken tacos",
+      "beef burrito"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Mint & Mustard",
+    "cuisine": "South Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Dosa",
+      "idli sambar",
+      "lemon rice",
+      "curd rice"
+    ],
+    "nonVeg": [
+      "Chicken Chettinad",
+      "fish fry"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Rustic Flame",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Grilled vegetable sandwich",
+      "tomato soup",
+      "baked potato",
+      "spinach pasta"
+    ],
+    "nonVeg": [
+      "BBQ chicken wings",
+      "beef steak"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "The Spice Porch",
+    "cuisine": "Street Food",
+    "area": "Ludhiana",
+    "veg": [
+      "Pav bhaji",
+      "paneer roll",
+      "vegetable pakora",
+      "masala fries"
+    ],
+    "nonVeg": [
+      "Chicken roll",
+      "seekh kebab"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Tamarind Table",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg korma",
+      "dal tadka",
+      "stuffed paratha",
+      "peas pulao"
+    ],
+    "nonVeg": [
+      "Chicken vindaloo",
+      "lamb biryani"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Harbor Bowl",
+    "cuisine": "Mediterranean",
+    "area": "Ludhiana",
+    "veg": [
+      "Avocado toast",
+      "Greek salad",
+      "roasted vegetable bowl",
+      "lentil soup"
+    ],
+    "nonVeg": [
+      "Tuna sandwich",
+      "grilled salmon"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Red Chili Room",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Schezwan noodles",
+      "tofu fried rice",
+      "crispy corn",
+      "veg dumplings"
+    ],
+    "nonVeg": [
+      "Kung pao chicken",
+      "garlic prawns"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "The Little Skillet",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Avocado toast",
+      "grilled tomatoes",
+      "sautéed mushrooms",
+      "hash browns"
+    ],
+    "nonVeg": [
+      "Chicken sausage plate",
+      "bacon sandwich"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Clove & Clay",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Paneer lababdar",
+      "baingan bharta",
+      "dal fry",
+      "vegetable kebab"
+    ],
+    "nonVeg": [
+      "Chicken kebab",
+      "mutton keema"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Orchard Oven",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Four-cheese pizza",
+      "garlic bread",
+      "spinach lasagna",
+      "garden salad"
+    ],
+    "nonVeg": [
+      "Chicken pizza",
+      "meatball pasta"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "The Green Ladle",
+    "cuisine": "Mediterranean",
+    "area": "Ludhiana",
+    "veg": [
+      "Broccoli soup",
+      "tofu bowl",
+      "falafel salad",
+      "vegetable wrap"
+    ],
+    "nonVeg": [
+      "Chicken rice bowl",
+      "shrimp salad"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Amber Wok",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg chow mein",
+      "sweet-and-sour tofu",
+      "vegetable spring rolls",
+      "mushroom fried rice"
+    ],
+    "nonVeg": [
+      "Chicken fried rice",
+      "fish in chilli sauce"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Cinnamon Courtyard",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Aloo paratha",
+      "paneer bhurji",
+      "chole bhature",
+      "vegetable pulao"
+    ],
+    "nonVeg": [
+      "Chicken curry",
+      "egg curry"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Olive Lantern",
+    "cuisine": "Mediterranean",
+    "area": "Ludhiana",
+    "veg": [
+      "Roasted pepper stew",
+      "halloumi wrap",
+      "tabbouleh",
+      "lentil pilaf"
+    ],
+    "nonVeg": [
+      "Lamb kofta",
+      "chicken kebab"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "The Cozy Kadai",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Kadai paneer",
+      "dal palak",
+      "veg kofta",
+      "butter naan"
+    ],
+    "nonVeg": [
+      "Kadai chicken",
+      "prawn masala"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Maple Fork",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Fruit bowl",
+      "grilled cheese",
+      "tomato basil pasta",
+      "sweet potato fries"
+    ],
+    "nonVeg": [
+      "Chicken pot pie",
+      "turkey sandwich"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Spice Trail Café",
+    "cuisine": "South Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Samosa chaat",
+      "matar paneer",
+      "veg thali",
+      "masala dosa"
+    ],
+    "nonVeg": [
+      "Chicken 65",
+      "fish biryani"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "The Blue Apronette",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Mushroom pizza",
+      "pesto gnocchi",
+      "roasted peppers",
+      "minestrone"
+    ],
+    "nonVeg": [
+      "Chicken Parmesan",
+      "seafood pasta"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Ginger Harbor",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Tofu bao",
+      "vegetable sushi",
+      "miso soup",
+      "sesame cucumber salad"
+    ],
+    "nonVeg": [
+      "Salmon sushi",
+      "chicken teriyaki"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Hearth & Herb",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Vegetable pot pie",
+      "pumpkin soup",
+      "herb focaccia",
+      "beet salad"
+    ],
+    "nonVeg": [
+      "Roast chicken",
+      "lamb chops"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "The Curry Compass",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Paneer jalfrezi",
+      "dal bukhara",
+      "vegetable biryani",
+      "onion kulcha"
+    ],
+    "nonVeg": [
+      "Chicken jalfrezi",
+      "goat curry"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Sunflower Diner",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Veggie club sandwich",
+      "cheese fries",
+      "corn chowder",
+      "spinach tart"
+    ],
+    "nonVeg": [
+      "Chicken club sandwich",
+      "beef burger"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Crimson Bowl",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg pho",
+      "tofu banh mi",
+      "rice-paper rolls",
+      "lemongrass noodles"
+    ],
+    "nonVeg": [
+      "Beef pho",
+      "chicken banh mi"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "The Sizzling Olive",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Eggplant Parmesan",
+      "cheese ravioli",
+      "mushroom bruschetta",
+      "arugula salad"
+    ],
+    "nonVeg": [
+      "Chicken pesto pasta",
+      "prawn linguine"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Marigold Kitchen",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Palak corn",
+      "paneer tikka wrap",
+      "dal khichdi",
+      "veg momos"
+    ],
+    "nonVeg": [
+      "Chicken tikka wrap",
+      "fish tikka"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Bamboo & Bean",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Tofu curry",
+      "veg gyoza",
+      "garlic rice",
+      "stir-fried greens"
+    ],
+    "nonVeg": [
+      "Pork gyoza",
+      "chicken katsu"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "The Warm Plate",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Baked mac and cheese",
+      "vegetable soup",
+      "pesto sandwich",
+      "potato wedges"
+    ],
+    "nonVeg": [
+      "Chicken schnitzel",
+      "beef meatballs"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Copper Leaf Bistro",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Mushroom flatbread",
+      "beetroot risotto",
+      "grilled halloumi",
+      "vegetable tart"
+    ],
+    "nonVeg": [
+      "Grilled chicken breast",
+      "seared tuna"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Royal Pepper House",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Shahi paneer",
+      "dal makhani",
+      "tandoori mushroom",
+      "veg pulao"
+    ],
+    "nonVeg": [
+      "Chicken biryani",
+      "lamb seekh kebab"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "The Happy Wok",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg Manchurian",
+      "chilli tofu",
+      "garlic noodles",
+      "corn fried rice"
+    ],
+    "nonVeg": [
+      "Chicken Manchurian",
+      "shrimp fried rice"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Meadow & Mint",
+    "cuisine": "Mediterranean",
+    "area": "Ludhiana",
+    "veg": [
+      "Falafel bowl",
+      "avocado salad",
+      "spinach wrap",
+      "lentil burger"
+    ],
+    "nonVeg": [
+      "Chicken gyro",
+      "grilled prawns"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "The Urban Tawa",
+    "cuisine": "Street Food",
+    "area": "Ludhiana",
+    "veg": [
+      "Paneer frankie",
+      "masala pav",
+      "veg uttapam",
+      "aloo tikki"
+    ],
+    "nonVeg": [
+      "Chicken frankie",
+      "mutton kebab"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Sunset Saffron",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Vegetable korma",
+      "paneer pulao",
+      "dal tadka",
+      "stuffed capsicum"
+    ],
+    "nonVeg": [
+      "Butter chicken",
+      "fish masala"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "The Pasta Porch",
+    "cuisine": "Italian",
+    "area": "Ludhiana",
+    "veg": [
+      "Arrabbiata pasta",
+      "mushroom ravioli",
+      "garlic knots",
+      "caprese panini"
+    ],
+    "nonVeg": [
+      "Chicken lasagna",
+      "shrimp scampi"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Cardamom Corner",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Chole",
+      "paneer tikka masala",
+      "jeera aloo",
+      "peas paratha"
+    ],
+    "nonVeg": [
+      "Chicken do pyaza",
+      "mutton biryani"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Willow Wok",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Tofu noodles",
+      "vegetable dumplings",
+      "bok choy stir-fry",
+      "vegetable fried rice"
+    ],
+    "nonVeg": [
+      "Honey chicken",
+      "chilli fish"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "The Toasted Fork",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Margherita flatbread",
+      "baked beans on toast",
+      "potato soup",
+      "veggie panini"
+    ],
+    "nonVeg": [
+      "Chicken panini",
+      "ham toastie"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Coral Spice",
+    "cuisine": "Asian",
+    "area": "Ludhiana",
+    "veg": [
+      "Coconut vegetable curry",
+      "tofu satay",
+      "pineapple fried rice",
+      "papaya salad"
+    ],
+    "nonVeg": [
+      "Thai basil chicken",
+      "prawn pad Thai"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Lantern Lane Grill",
+    "cuisine": "American",
+    "area": "Ludhiana",
+    "veg": [
+      "Paneer skewers",
+      "grilled corn",
+      "mushroom burger",
+      "herb potatoes"
+    ],
+    "nonVeg": [
+      "Chicken skewers",
+      "lamb burger"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "The Golden Kettle",
+    "cuisine": "North Indian",
+    "area": "Ludhiana",
+    "veg": [
+      "Veg pulao",
+      "palak paneer",
+      "mixed vegetable curry",
+      "dal fry"
+    ],
+    "nonVeg": [
+      "Chicken korma",
+      "fish fry"
+    ]
+  }
+]

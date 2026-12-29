@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import { RestaurantDashboard } from "@/components/RestaurantDashboard";
+import { getRestaurants } from "@/lib/restaurants";
 
-export default function HomePage() {
-  redirect("/restaurant/1");
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const restaurants = await getRestaurants();
+
+  return <RestaurantDashboard restaurants={restaurants} />;
 }

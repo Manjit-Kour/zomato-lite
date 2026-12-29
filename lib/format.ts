@@ -1,10 +1,12 @@
-const dateFormatter = new Intl.DateTimeFormat("en-US", {
+const receiptDateFormatter = new Intl.DateTimeFormat("en-US", {
+  day: "2-digit",
   month: "short",
-  day: "numeric",
   year: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
   timeZone: "UTC",
 });
 
-export function formatReviewDate(isoDate: string) {
-  return dateFormatter.format(new Date(isoDate));
+export function formatReceiptDate(isoDate: string) {
+  return receiptDateFormatter.format(new Date(isoDate));
 }

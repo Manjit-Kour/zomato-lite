@@ -38,6 +38,9 @@ if (!connectionString) {
 }
 
 const sql = neon(connectionString);
+const restaurants = JSON.parse(
+  readFileSync(path.join(root, "db", "restaurants.json"), "utf8")
+);
 
 function statementsFrom(file) {
   const raw = readFileSync(path.join(root, "db", file), "utf8");
@@ -48,28 +51,124 @@ function statementsFrom(file) {
     .filter(Boolean);
 }
 
+function lowerFirst(value) {
+  return value.charAt(0).toLowerCase() + value.slice(1);
+}
+
+function reviewsFor(restaurant, index) {
+  const latestRating = index % 5 === 0 ? 4 : 5;
+  const middleRating = index % 3 === 0 ? 5 : 4;
+  const oldestRating = index % 4 === 0 ? 3 : 4;
+
+  const latestDay = 1 + (index % 4);
+  const middleDay = latestDay + 3 + (index % 3);
+  const oldestDay = middleDay + 3 + (index % 2);
+
+  const latestComment =
+    latestRating === 5
+      ? `The ${lowerFirst(restaurant.veg[0])} was the highlight of the meal. ${restaurant.nonVeg[0]} was rich and properly spiced.`
+      : `Really enjoyed the ${lowerFirst(restaurant.veg[0])}. The ${lowerFirst(restaurant.nonVeg[0])} was good, though the wait was a little long.`;
+
+  const middleComment =
+    middleRating === 5
+      ? `Ordered ${lowerFirst(restaurant.veg[1])} and ${lowerFirst(restaurant.veg[2])} for the table. Fresh, generous portions and quick service.`
+      : `Solid ${lowerFirst(restaurant.veg[1])} and ${lowerFirst(restaurant.veg[2])}. Comfortable spot for a casual dinner.`;
+
+  const oldestComment =
+    oldestRating === 3
+      ? `The ${lowerFirst(restaurant.veg[2])} was lovely, but the ${lowerFirst(restaurant.nonVeg[1])} needed a little more seasoning.`
+      : `Tried the ${lowerFirst(restaurant.nonVeg[1])} and ${lowerFirst(restaurant.veg[3])}. Good flavours and a relaxed evening.`;
+
+  const now = Date.now();
+  const hoursOffset = (index % 7) * 60 * 60 * 1000;
+
+  return [
+    {
+      rating: latestRating,
+      comment: latestComment,
+      createdAt: new Date(now - latestDay * 86400000 - hoursOffset),
+    },
+    {
+      rating: middleRating,
+      comment: middleComment,
+      createdAt: new Date(now - middleDay * 86400000 - hoursOffset),
+    },
+    {
+      rating: oldestRating,
+      comment: oldestComment,
+      createdAt: new Date(now - oldestDay * 86400000 - hoursOffset),
+    },
+  ];
+}
+
 async function main() {
   console.log("Applying db/schema.sql ...");
   for (const statement of statementsFrom("schema.sql")) {
     await sql.query(statement);
   }
 
-  console.log("Applying db/seed.sql ...");
-  for (const statement of statementsFrom("seed.sql")) {
-    await sql.query(statement);
+  console.log("Seeding 50 restaurants, dishes and reviews ...");
+
+  let dishCount = 0;
+  let reviewCount = 0;
+
+  for (const [index, restaurant] of restaurants.entries()) {
+    const insertedRestaurant = await sql.query(
+      `INSERT INTO restaurants (name, cuisine, area)
+       VALUES ($1, $2, $3)
+       RETURNING id`,
+      [restaurant.name, restaurant.cuisine, restaurant.area]
+    );
+    const restaurantId = insertedRestaurant[0].id;
+
+    let position = 0;
+
+    for (const dishName of restaurant.veg) {
+      position += 1;
+      await sql.query(
+        `INSERT INTO dishes (restaurant_id, name, is_veg, position)
+         VALUES ($1, $2, TRUE, $3)`,
+        [restaurantId, dishName, position]
+      );
+      dishCount += 1;
+    }
+
+    for (const dishName of restaurant.nonVeg) {
+      position += 1;
+      await sql.query(
+        `INSERT INTO dishes (restaurant_id, name, is_veg, position)
+         VALUES ($1, $2, FALSE, $3)`,
+        [restaurantId, dishName, position]
+      );
+      dishCount += 1;
+    }
+
+    for (const review of reviewsFor(restaurant, index)) {
+      await sql.query(
+        `INSERT INTO reviews (restaurant_id, rating, comment, created_at)
+         VALUES ($1, $2, $3, $4)`,
+        [restaurantId, review.rating, review.comment, review.createdAt]
+      );
+      reviewCount += 1;
+    }
   }
 
-  const restaurants = await sql.query(
-    "SELECT id, name, cuisine, area FROM restaurants ORDER BY id"
+  const [{ restaurants: restaurantTotal }] = await sql.query(
+    "SELECT COUNT(*)::int AS restaurants FROM restaurants"
   );
-  const reviews = await sql.query(
-    "SELECT id, restaurant_id, rating, comment, created_at FROM reviews ORDER BY created_at"
+  const [{ dishes: dishTotal }] = await sql.query(
+    "SELECT COUNT(*)::int AS dishes FROM dishes"
+  );
+  const [{ reviews: reviewTotal }] = await sql.query(
+    "SELECT COUNT(*)::int AS reviews FROM reviews"
   );
 
-  console.log("\nrestaurants:");
-  console.table(restaurants);
-  console.log("\nreviews:");
-  console.table(reviews);
+  console.log(
+    `Seeded ${restaurantTotal} restaurants, ${dishTotal} dishes and ${reviewTotal} reviews.`
+  );
+  console.log(
+    `Inserted ${dishCount} dishes and ${reviewCount} reviews in this run.`
+  );
 }
 
 main().catch((error) => {

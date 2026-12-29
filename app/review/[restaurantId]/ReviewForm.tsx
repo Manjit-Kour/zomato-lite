@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ReceiptEdge } from "@/components/ReceiptEdge";
 import { StarIcon } from "@/components/Stars";
 
 type ReviewFormProps = {
@@ -61,84 +62,98 @@ export default function ReviewForm({ restaurantId }: ReviewFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-10">
-      <div>
-        <p
-          id="rating-label"
-          className="text-sm font-medium text-ink"
-        >
-          Your rating
-        </p>
-        <div
-          role="group"
-          aria-labelledby="rating-label"
-          className="mt-3 flex items-center gap-1"
-          onMouseLeave={() => setHovered(0)}
-        >
-          {[1, 2, 3, 4, 5].map((value) => {
-            const isActive = value <= activeRating;
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-label={`${value} star${value === 1 ? "" : "s"}`}
-                aria-pressed={rating === value}
-                onClick={() => {
-                  setRating(value);
-                  setError(null);
-                }}
-                onMouseEnter={() => setHovered(value)}
-                className="rounded-md p-1.5 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <StarIcon
-                  filled={isActive}
-                  className={`h-8 w-8 transition-colors ${
-                    isActive ? "text-accent" : "text-stone-300"
-                  }`}
-                />
-              </button>
-            );
-          })}
+    <form onSubmit={handleSubmit} className="mt-8">
+      <ReceiptEdge position="top" />
+      <div className="border-x border-[#E7DFCF] bg-[#FFFDF6] px-5 py-6 sm:px-6">
+        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+          <span>Zomato Lite</span>
+          <span>Guest copy</span>
         </div>
-        <p className="mt-1.5 h-5 text-sm text-muted" aria-live="polite">
-          {rating > 0 ? `${rating} out of 5` : "Tap a star to rate"}
-        </p>
+
+        <div className="mt-3 border-t border-dashed border-[#D9D0BF] pt-5">
+          <p id="rating-label" className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+            01 / Rate your visit
+          </p>
+          <div
+            role="group"
+            aria-labelledby="rating-label"
+            className="mt-3 flex items-center gap-1"
+            onMouseLeave={() => setHovered(0)}
+          >
+            {[1, 2, 3, 4, 5].map((value) => {
+              const isActive = value <= activeRating;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-label={`${value} star${value === 1 ? "" : "s"}`}
+                  aria-pressed={rating === value}
+                  onClick={() => {
+                    setRating(value);
+                    setError(null);
+                  }}
+                  onMouseEnter={() => setHovered(value)}
+                  className="rounded-md p-1.5 transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  <StarIcon
+                    filled={isActive}
+                    className={`h-9 w-9 transition-colors ${
+                      isActive ? "text-accent" : "text-stone-300"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          <p className="mt-1.5 h-5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted" aria-live="polite">
+            {rating > 0 ? `${rating} out of 5` : "Tap a star to rate"}
+          </p>
+        </div>
+
+        <div className="mt-6 border-t border-dashed border-[#D9D0BF] pt-5">
+          <label
+            htmlFor="comment"
+            className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted"
+          >
+            02 / Leave a note
+          </label>
+          <textarea
+            id="comment"
+            name="comment"
+            rows={4}
+            value={comment}
+            onChange={(event) => {
+              setComment(event.target.value);
+              setError(null);
+            }}
+            placeholder="What stood out? The food, the service, the wait..."
+            className="mt-3 w-full resize-none border-b border-dashed border-[#D9D0BF] bg-transparent px-0 py-2 font-mono text-[13px] leading-[1.75] text-ink outline-none transition placeholder:text-muted/55 focus:border-accent"
+          />
+        </div>
+
+        {error && (
+          <p
+            role="alert"
+            className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 font-mono text-xs leading-relaxed text-[#9A3412]"
+          >
+            {error}
+          </p>
+        )}
+
+        <div className="mt-6 border-t border-dashed border-[#D9D0BF] pt-5">
+          <button
+            type="submit"
+            disabled={!canSubmit}
+            className="inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {submitting ? "Printing bill..." : "Submit review"}
+          </button>
+          <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            Thank you · Come again
+          </p>
+        </div>
       </div>
-
-      <div className="mt-6">
-        <label htmlFor="comment" className="text-sm font-medium text-ink">
-          Your review
-        </label>
-        <textarea
-          id="comment"
-          name="comment"
-          rows={5}
-          value={comment}
-          onChange={(event) => {
-            setComment(event.target.value);
-            setError(null);
-          }}
-          placeholder="What stood out? The food, the service, the wait..."
-          className="mt-3 w-full resize-none rounded-xl border border-line bg-surface px-4 py-3 text-[15px] leading-relaxed text-ink outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/15"
-        />
-      </div>
-
-      {error && (
-        <p
-          role="alert"
-          className="mt-5 rounded-lg border border-[#E7C9BE] bg-[#FCF4F1] px-4 py-3 text-sm leading-relaxed text-[#9A3412]"
-        >
-          {error}
-        </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={!canSubmit}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-lg bg-ink px-6 py-3.5 text-sm font-medium text-paper transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        {submitting ? "Submitting..." : "Submit review"}
-      </button>
+      <ReceiptEdge position="bottom" />
     </form>
   );
 }

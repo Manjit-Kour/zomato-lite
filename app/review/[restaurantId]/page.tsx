@@ -23,20 +23,26 @@ export default async function ReviewPage({
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col px-6 pb-16 pt-10 sm:pt-16">
-      <div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-[600px] flex-col px-6 pb-16 pt-10 sm:pt-16">
+      <div className="flex items-center justify-between gap-4">
         <Link
           href={`/restaurant/${restaurantId}`}
-          className="inline-flex items-center gap-1.5 text-sm text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <span aria-hidden="true">&larr;</span>
           Back to restaurant
         </Link>
+        <Link
+          href="/"
+          className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Dashboard
+        </Link>
       </div>
 
       <header className="mt-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-          Write a review
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+          New bill · Write a review
         </p>
         <h1 className="mt-4 font-serif text-[2.4rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.7rem]">
           {restaurant.name}
