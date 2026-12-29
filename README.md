@@ -25,6 +25,6 @@ npm run db:setup
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open https://zomato-lite-nu-three.vercel.app/restaurant/1.
 
 Averages are never stored. Review ratings are facts; the average is computed when the page asks for it.
