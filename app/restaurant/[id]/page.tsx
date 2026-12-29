@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { StarIcon, Stars } from "@/components/Stars";
-import { fetchRestaurant } from "@/lib/fetch-restaurant";
 import { formatReviewDate } from "@/lib/format";
+import { getRestaurant } from "@/lib/restaurants";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,7 @@ export default async function RestaurantPage({
     notFound();
   }
 
-  const restaurant = await fetchRestaurant(id);
+  const restaurant = await getRestaurant(Number(id));
 
   if (!restaurant) {
     notFound();

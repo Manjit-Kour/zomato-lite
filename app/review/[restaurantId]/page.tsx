@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fetchRestaurant } from "@/lib/fetch-restaurant";
+import { getRestaurant } from "@/lib/restaurants";
 import ReviewForm from "./ReviewForm";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export default async function ReviewPage({
     notFound();
   }
 
-  const restaurant = await fetchRestaurant(restaurantId);
+  const restaurant = await getRestaurant(Number(restaurantId));
 
   if (!restaurant) {
     notFound();
